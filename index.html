@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Briefing</title>
+    <meta name="theme-color" content="#0056b3">
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --accent-color: #0056b3;
+            --border-color: #e4e4e7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px 16px 88px 16px;
+        }
+
+        header {
+            padding: 16px 4px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        @media (min-width: 480px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+            header {
+                padding: 24px 8px;
+                margin-bottom: 16px;
+            }
+        }
+
+        .date-display {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-card.featured {
+            border-top: 4px solid var(--accent-color);
+        }
+
+        @media (min-width: 480px) {
+            .section-card {
+                padding: 20px;
+            }
+        }
+
+        h2 {
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .story-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Briefing View Styles --- */
+        #briefing-view {
+            display: none;
+        }
+
+        .briefing-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-weight: 600;
+            padding: 8px 8px 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .briefing-header h2 {
+            margin-bottom: 0;
+            color: var(--text-main);
+            font-size: 1.5rem;
+        }
+
+        .story-card {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .story-source {
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .story-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .story-card-summary {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .read-story-btn {
+            display: block;
+            width: 100%;
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .read-story-btn:active {
+            background-color: var(--bg-color);
+        }
+
+        /* --- Story Detail View Styles --- */
+        #story-detail-view {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .detail-source {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .detail-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 480px) {
+            .detail-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .detail-section {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .detail-heading {
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-text {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .script-box {
+            background-color: #e8f0fe;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* --- Vocab View Styles --- */
+        #vocab-view {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        .vocab-card {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .vocab-word-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+        }
+
+        .vocab-korean {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .vocab-english {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .vocab-example {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            background-color: var(--bg-color);
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .save-btn {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .save-btn:active { background-color: #e8f0fe; }
+
+        .delete-btn {
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .delete-btn:active { background-color: #fdf2f2; }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* --- Settings View Styles --- */
+        #settings-view {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        /* --- Saved View Styles --- */
+        #saved-view {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        /* --- Review View Styles --- */
+        #review-view {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        /* --- Quiz View Styles --- */
+        #quiz-view {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        /* --- Practice View Styles --- */
+        #practice-view {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        .quiz-option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            line-height: 1.4;
+        }
+
+        .quiz-option-btn:hover:not(:disabled) {
+            background-color: var(--bg-color);
+            border-color: var(--accent-color);
+        }
+
+        .quiz-option-btn.correct {
+            border-color: #28a745 !important;
+            background-color: #edfcf2 !important;
+            color: #1e7e34 !important;
+        }
+
+        .quiz-option-btn.incorrect {
+            border-color: #dc3545 !important;
+            background-color: #fdf2f2 !important;
+            color: #721c24 !important;
+        }
+
+        .saved-action-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .saved-action-container .action-btn {
+            flex: 1;
+        }
+
+        .settings-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .settings-label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .settings-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            background-color: var(--bg-color);
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .settings-hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- Refresh Button Styles --- */
+        .refresh-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            margin-bottom: 16px;
+            margin-left: auto;
+        }
+
+        .refresh-btn:active {
+            background-color: var(--bg-color);
+        }
+
+        /* --- Audio Controls Styles --- */
+        .audio-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .audio-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-color);
+            transition: all 0.2s;
+        }
+
+        .audio-btn:active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* --- Clickable Vocabulary Highlights --- */
+        .vocab-highlight {
+            color: var(--accent-color);
+            border-bottom: 1.5px dashed var(--accent-color);
+            cursor: pointer;
+            font-weight: 600;
+            padding: 0 2px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .vocab-highlight:hover {
+            background-color: #e8f0fe;
+        }
+
+        /* --- UI Improvements --- */
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .category-header h2 {
+            margin-bottom: 0;
+        }
+
+        .story-count {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .card-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .open-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .open-btn:active {
+            background-color: #004494;
+        }
+
+        /* Button Touch-Target Optimization */
+        .open-btn, .audio-btn, .action-btn, .quiz-option-btn, .back-btn {
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .open-btn:active, .audio-btn:active, .action-btn:active, .quiz-option-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Bottom Navigation Styles */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 1000;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+            padding-bottom: calc(8px + env(safe-area-inset-bottom));
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            gap: 2px;
+            flex: 1;
+            height: 48px;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.2s ease, transform 0.1s ease;
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        .nav-item.active {
+            color: var(--accent-color);
+        }
+
+        .nav-icon {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item.active .nav-icon {
+            transform: translateY(-2px);
+        }
+
+        /* --- Custom Modals & Toasts --- */
+        #toast-container {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333333;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            text-align: center;
+            width: max-content;
+            max-width: 90%;
+        }
+
+        #toast-container.toast-show {
+            opacity: 1;
+        }
+
+        #confirm-modal, #vocab-modal {
+            display: none;
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive Thumb-friendly Bottom-sheet Modals */
+        @media (max-width: 600px) {
+            #confirm-modal, #vocab-modal {
+                align-items: flex-end;
+                padding: 0;
+            }
+            #confirm-modal .modal-content, #vocab-modal .modal-content {
+                max-width: 100%;
+                width: 100%;
+                border-radius: 24px 24px 0 0;
+                padding: 24px 24px calc(24px + env(safe-area-inset-bottom)) 24px;
+                animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div>
+                <h1>Today's Global Briefing</h1>
+                <div class="date-display" id="current-date">Loading date...</div>
+            </div>
+            <div id="streak-badge" style="background-color: #fffbeb; border: 1px solid #fef3c7; color: #d97706; padding: 8px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 4px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                🔥 <span id="streak-count">0</span> Day Streak
+            </div>
+        </header>
+
+        <main>
+            <div id="home-view">
+                <button class="refresh-btn" id="refresh-news-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    Refresh News
+                </button>
+
+                <!-- 1. Today's Biggest Story -->
+                <section class="section-card featured" id="featured-story-card">
+                    <!-- Content injected via JavaScript -->
+                </section>
+
+                <!-- Today's Focus Section -->
+                <div id="todays-focus-section">
+                    <!-- Content injected via JavaScript -->
+                </div>
+
+                <!-- 2. AI & Technology -->
+                <section class="section-card">
+                    <div class="category-header">
+                        <h2>AI & Technology</h2>
+                        <span class="story-count">5 Stories</span>
+                    </div>
+                    <p class="card-description">Latest advancements in artificial intelligence and next-gen hardware.</p>
+                    <button class="open-btn" data-category="ai">Open Briefing</button>
+                </section>
+
+                <!-- 3. Economy -->
+                <section class="section-card">
+                    <div class="category-header">
+                        <h2>Economy</h2>
+                        <span class="story-count">5 Stories</span>
+                    </div>
+                    <p class="card-description">Macroeconomic trends, inflation metrics, and policy changes.</p>
+                    <button class="open-btn" data-category="economy">Open Briefing</button>
+                </section>
+
+                <!-- 4. Finance -->
+                <section class="section-card">
+                    <div class="category-header">
+                        <h2>Finance</h2>
+                        <span class="story-count">1 Story</span>
+                    </div>
+                    <p class="card-description">Market movements, corporate earnings, and equity updates.</p>
+                    <button class="open-btn" data-category="finance">Open Briefing</button>
+                </section>
+
+                <!-- 5. Energy -->
+                <section class="section-card">
+                    <div class="category-header">
+                        <h2>Energy</h2>
+                        <span class="story-count">1 Story</span>
+                    </div>
+                    <p class="card-description">Developments in renewables, grid infrastructure, and energy markets.</p>
+                    <button class="open-btn" data-category="energy">Open Briefing</button>
+                </section>
+
+                <!-- 6. Defense -->
+                <section class="section-card">
+                    <div class="category-header">
+                        <h2>Defense</h2>
+                        <span class="story-count">1 Story</span>
+                    </div>
+                    <p class="card-description">Global security pacts, cybersecurity, and military updates.</p>
+                    <button class="open-btn" data-category="defense">Open Briefing</button>
+                </section>
+
+                <!-- 7. Vocabulary -->
+                <section class="section-card">
+                    <div class="category-header">
+                        <h2>Vocabulary</h2>
+                        <span class="story-count">5 Words</span>
+                    </div>
+                    <p class="card-description">Key terms and jargon to help you better understand today's news.</p>
+                    <button class="open-btn" data-category="vocabulary">Open Briefing</button>
+                </section>
+            </div>
+
+            <!-- Briefing View Container -->
+            <div id="briefing-view">
+                <div class="briefing-header">
+                    <button class="back-btn" id="back-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back
+                    </button>
+                    <h2 id="briefing-title">Category</h2>
+                </div>
+                <div id="briefing-content">
+                    <!-- Stories injected via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Story Detail View Container -->
+            <div id="story-detail-view">
+                <div class="detail-header">
+                    <button class="back-btn" id="story-back-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back to List
+                    </button>
+                </div>
+                <div id="story-detail-content">
+                    <!-- Detailed story injected via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Saved Vocabulary View Container -->
+            <div id="vocab-view">
+                <div class="briefing-header" style="justify-content: space-between; margin-bottom: 12px;">
+                    <h2>Saved Vocabulary</h2>
+                    <button class="clear-btn" id="clear-vocab-btn">Clear All</button>
+                </div>
+                <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                    <button class="audio-btn" id="export-vocab-btn" style="flex: 1; justify-content: center;">📤 Export JSON</button>
+                    <button class="audio-btn" id="import-vocab-btn-trigger" style="flex: 1; justify-content: center;">📥 Import JSON</button>
+                    <input type="file" id="vocab-import-file" accept=".json" style="display: none;">
+                </div>
+                <div id="saved-vocab-content">
+                    <!-- Saved words injected via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Saved Briefings View Container -->
+            <div id="saved-view">
+                <div class="briefing-header" style="justify-content: space-between;">
+                    <h2>Saved Briefings</h2>
+                    <button class="clear-btn" id="clear-saved-briefings-btn">Clear All</button>
+                </div>
+                <div id="saved-briefings-content">
+                    <!-- Saved briefings injected via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Daily Briefing Review View Container -->
+            <div id="review-view">
+                <div class="briefing-header" style="justify-content: space-between; margin-bottom: 16px;">
+                    <h2>Daily Review</h2>
+                    <button class="audio-btn" id="copy-review-btn">📋 Copy Daily Review</button>
+                </div>
+                <div id="review-content">
+                    <!-- Dynamically constructed daily aggregates will be injected here -->
+                </div>
+            </div>
+
+            <!-- Quiz View Container -->
+            <div id="quiz-view">
+                <div class="briefing-header">
+                    <button class="back-btn" id="quiz-back-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back to Briefing
+                    </button>
+                    <h2>Comprehension Quiz</h2>
+                </div>
+                <div class="section-card" id="quiz-card">
+                    <!-- Quiz dynamic steps injected here -->
+                </div>
+            </div>
+
+            <!-- Practice View Container -->
+            <div id="practice-view">
+                <div class="briefing-header">
+                    <button class="back-btn" id="practice-back-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back to Briefing
+                    </button>
+                    <h2>Briefing Practice</h2>
+                </div>
+                <div id="practice-content">
+                    <!-- Speaking Practice steps injected here -->
+                </div>
+            </div>
+
+            <!-- Settings View Container -->
+            <div id="settings-view">
+                <div class="briefing-header">
+                    <h2>Settings</h2>
+                </div>
+                <!-- Single-file warning badge -->
+                <div class="settings-card" style="background-color: #edf2f7; border-color: #cbd5e0; color: #4a5568; margin-bottom: 16px;">
+                    <p style="font-size: 0.85rem; font-weight: 600; text-align: center;">ℹ️ This single-file version can be saved and opened locally in a browser.</p>
+                </div>
+                <div class="settings-card">
+                    <label for="level-select" class="settings-label">English Level</label>
+                    <select id="level-select" class="settings-select">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                    <p class="settings-hint">Choose your preferred reading level. Your briefings and summaries will automatically adjust to this style.</p>
+                </div>
+                
+                <!-- Quick User Guide (Collapsible Details Card) -->
+                <div class="settings-card" style="margin-top: 16px; text-align: left;">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--accent-color); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">📖 Quick User Guide</h3>
+                    
+                    <details style="margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; cursor: pointer;">
+                        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); outline: none;">1. Reading Daily Briefings</summary>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+                            Go to the <strong>Home</strong> tab to see "Today's Biggest Story" or the "Special Focus" area. You can also tap "Open Briefing" on any of the category cards to explore other news categories.
+                        </p>
+                    </details>
+
+                    <details style="margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; cursor: pointer;">
+                        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); outline: none;">2. Clickable Words (Korean Meanings)</summary>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+                            Core vocabulary words (like <em>Inflation</em> or <em>Geopolitical</em>) are underlined in blue. Tap any highlighted word to view its Korean meaning, English definitions, and helpful sample sentences in a touch-friendly popup.
+                        </p>
+                    </details>
+
+                    <details style="margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; cursor: pointer;">
+                        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); outline: none;">3. Saving Words & Briefings</summary>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+                            • <strong>Vocabulary:</strong> Tap on any highlighted word and click "Save Word", or open the "Vocabulary" category on the home screen.<br>
+                            • <strong>Briefings:</strong> Inside any story's detail page, tap "💾 Save Briefing." You can access all saved terms in the <strong>Vocabulary</strong> and <strong>Saved</strong> tabs.
+                        </p>
+                    </details>
+
+                    <details style="margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; cursor: pointer;">
+                        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); outline: none;">4. Listening with Text-to-Speech (TTS)</summary>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+                            Open any story's detail page and scroll down to the "One-Minute Briefing Script." Tap <strong>▶️ Listen Briefing</strong> to hear the news read aloud in professional English.
+                        </p>
+                    </details>
+
+                    <details style="margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; cursor: pointer;">
+                        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); outline: none;">5. Quizzes, Practice Mode & Streaks</summary>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+                            • <strong>Quiz:</strong> Tap <strong>📝 Start Quiz</strong> on a detailed briefing page to answer 3 multiple-choice comprehension questions.<br>
+                            • <strong>Practice:</strong> Tap <strong>🎙️ Practice Mode</strong> to try out the interactive speaking guides, check checklist goals, and review native answer templates. Completing any module daily increments your <strong>🔥 Study Streak</strong>!
+                        </p>
+                    </details>
+
+                    <details style="cursor: pointer;">
+                        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); outline: none;">6. How local Storage Works</summary>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+                            All your study stats, streak counts, quiz history, saved words, and customized settings are saved securely directly inside your browser using <code>localStorage</code>. No registration, internet connection, or external database is required. Note: Clearing your browser cache may reset this data.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" id="nav-home">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-review">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            <span>Review</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-vocab">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+            <span>Vocabulary</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-saved">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+            <span>Saved</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-settings">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+            <span>Settings</span>
+        </a>
+    </nav>
+
+    <!-- Custom UI for Alerts and Confirms -->
+    <div id="toast-container"></div>
+    
+    <div id="confirm-modal">
+        <div class="modal-content">
+            <p id="confirm-msg" style="margin-bottom: 16px; font-weight: 600; font-size: 1.1rem; color: var(--text-main);"></p>
+            <div class="modal-actions">
+                <button id="confirm-no" class="modal-btn modal-btn-cancel">Cancel</button>
+                <button id="confirm-yes" class="modal-btn modal-btn-danger">Delete All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clickable Vocabulary Popup Modal -->
+    <div id="vocab-modal">
+        <div class="modal-content" style="text-align: left; max-width: 380px;">
+            <h3 id="vmodal-title" class="vocab-word-title" style="font-size: 1.4rem; color: var(--accent-color); margin-bottom: 4px;">Word</h3>
+            <p id="vmodal-korean" class="vocab-korean" style="font-weight: 600; margin-bottom: 8px; font-size: 1rem; color: var(--text-main);"></p>
+            <p id="vmodal-english" class="vocab-english" style="margin-bottom: 12px; font-size: 0.9rem; color: var(--text-muted);"></p>
+            <div id="vmodal-example" class="vocab-example" style="background-color: var(--bg-color); padding: 10px; border-radius: 6px; font-size: 0.9rem; font-style: italic; color: var(--text-muted); margin-bottom: 20px;"></div>
+            <div class="modal-actions">
+                <button id="vmodal-close" class="modal-btn modal-btn-cancel">Close</button>
+                <button id="vmodal-save" class="modal-btn" style="background-color: var(--accent-color); color: white; font-weight: 600;">Save Word</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Category Keyword Refinement ---
+        var categoryKeywords = {
+            ai: ["ai", "artificial intelligence", "tech", "software", "quantum", "chip", "robotics", "algorithm", "cybersecurity", "startup"],
+            economy: ["economy", "inflation", "interest rates", "gdp", "supply chain", "employment", "labor", "central bank", "housing", "recession"],
+            finance: ["finance", "stock", "market", "s&p", "equities", "crypto", "banking", "buyback", "dividend", "yield", "earnings"],
+            energy: ["energy", "solar", "wind", "oil", "gas", "coal", "grid", "battery", "nuclear", "renewable", "emissions"],
+            defense: ["defense", "military", "nato", "stealth", "war", "troops", "navy", "combat", "missile", "security", "pentagon"]
+        };
+        window.categoryKeywords = categoryKeywords;
+
+        // --- Sample News Data (with language levels) ---
+        var newsData = {
+            ai: [
+                {
+                    title: "Next-Gen Quantum Chips Outperform Supercomputers",
+                    source: "Tech Daily",
+                    summary: {
+                        beginner: "A new computer chip is very fast. It solves math problems quickly.",
+                        intermediate: "A new computer chip solved a very hard math problem 100 times faster than the best computers we have today.",
+                        advanced: "Next-generation quantum architecture has demonstrated quantum supremacy, executing complex algorithms 100x faster than traditional supercomputing clusters."
+                    },
+                    background: "Normal computers process information one step at a time. Quantum computers can process many steps at once.",
+                    whyItMatters: "This speed will help doctors find new medicines faster. It will also help scientists study climate change.",
+                    faq: "Can I buy this for my home? No. These computers are huge and must be kept extremely cold.",
+                    impact: "Tech companies building these chips will likely see their stock prices go up.",
+                    nextSteps: "Watch to see if large banks start using these computers for tighter security.",
+                    briefingScript: {
+                        beginner: "Hello! A new computer chip is very fast. It broke a speed record. This helps doctors make medicines. Tech companies are happy.",
+                        intermediate: "Hello! Today in tech, a new quantum chip broke a speed record. It solved a problem 100 times faster than top supercomputers. This matters because it will help us discover new medicines quickly. While you can't buy one for your home yet, tech companies are very excited. Keep an eye on big banks, as they may buy these chips next.",
+                        advanced: "Today's technology briefing highlights a milestone in quantum computing. Next-generation architecture has outperformed traditional supercomputing clusters by a factor of 100x in benchmark testing. This breakthrough accelerates complex modeling for pharmaceuticals. Expect significant upward movement in related equity valuations and watch for institutional adoption in the financial sector."
+                    }
+                },
+                {
+                    title: "EU Finalizes Comprehensive AI Regulatory Framework",
+                    source: "Global Tech Times",
+                    summary: {
+                        beginner: "Europe made new rules for AI. It keeps people safe.",
+                        intermediate: "Europe made new rules to control how Artificial Intelligence is used by companies.",
+                        advanced: "European legislators have successfully ratified a comprehensive regulatory framework governing the commercial deployment of high-risk generative AI models."
+                    },
+                    background: "Governments worry that AI can be dangerous or unfair. Europe is the first to make big rules to fix this.",
+                    whyItMatters: "Other countries will likely copy these rules. It sets a new standard for the whole world.",
+                    faq: "Will this stop AI progress? No, but companies must test their AI to prove it is safe before selling it.",
+                    impact: "AI companies will have to spend more money and time on safety testing.",
+                    nextSteps: "Watch to see if the United States creates similar rules soon.",
+                    briefingScript: {
+                        beginner: "Europe made new rules for AI today. They want AI to be safe. Other countries will copy them. Companies must test their AI more now.",
+                        intermediate: "Today, Europe made history by setting strict rules for Artificial Intelligence. They want to make sure AI is safe and fair. Because Europe went first, other countries will probably copy them. Companies will now spend more money testing their software. Watch the US to see if they follow Europe's lead.",
+                        advanced: "The European Union has finalized a landmark regulatory framework for Artificial Intelligence. This establishes a critical global precedent for AI compliance and risk mitigation. Consequently, AI developers face increased overhead for safety auditing. Geopolitical analysts expect the US and Asian markets to mirror these strict compliance standards shortly."
+                    }
+                },
+                {
+                    title: "Breakthrough in Autonomous Robotics Energy Efficiency",
+                    source: "Robotics Weekly",
+                    summary: {
+                        beginner: "Scientists made a new robot part. It saves battery power.",
+                        intermediate: "Scientists built a new robot part that uses 40% less energy to move.",
+                        advanced: "Researchers have engineered a novel synthetic actuation structure, yielding a 40% reduction in aggregate energy consumption for autonomous robotics."
+                    },
+                    background: "Robots usually need heavy batteries that run out quickly. This makes it hard to use them for long times.",
+                    whyItMatters: "Robots can now work much longer without needing to charge their batteries.",
+                    faq: "What kind of robots? Mostly drones used for rescue missions and factory robots.",
+                    impact: "Companies making electric motors and batteries might change how they build things.",
+                    nextSteps: "Watch for new drones hitting the market that can fly for hours instead of minutes.",
+                    briefingScript: {
+                        beginner: "Good news for robots. Scientists made a part that uses less energy. Robots can now work all day. They don't need to stop and charge.",
+                        intermediate: "Good news in robotics today. Scientists created a robot part that saves a lot of energy. This means rescue drones and factory robots can work much longer without stopping. It is a big step forward. Watch for new drones hitting the market that can fly all day without charging.",
+                        advanced: "A significant breakthrough in autonomous robotics has been published today. The development of high-efficiency synthetic actuators reduces operational energy consumption by 40%. This dramatically extends the deployment duration of industrial and search-and-rescue UAVs, likely disrupting current battery manufacturing paradigms."
+                    }
+                },
+                {
+                    title: "Major Software Firm Integrates LLMs into Core OS",
+                    source: "Silicon Insider",
+                    summary: {
+                        beginner: "A big company put smart AI inside its computer system.",
+                        intermediate: "A big tech company is putting a smart language AI directly into its main computer system.",
+                        advanced: "A leading technology conglomerate is natively embedding advanced Large Language Models directly into its flagship operating system architecture."
+                    },
+                    background: "Usually, you have to open a website to use AI. Now, it will be built right into your computer screen.",
+                    whyItMatters: "This makes AI very easy to use for millions of everyday people who aren't tech experts.",
+                    faq: "Is it free? Yes, it will be part of the normal computer software update.",
+                    impact: "Software companies will likely sell more computers because of this exciting new feature.",
+                    nextSteps: "See if people actually use the built-in AI, or if they turn it off.",
+                    briefingScript: {
+                        beginner: "A tech company added AI to its computers. You don't need a website anymore. It is free and easy to use.",
+                        intermediate: "A major tech company is adding smart AI directly into its computer system. You won't need a special app anymore. This is important because it brings AI to millions of normal users easily. It will be a free update. We will see if this makes people buy more new computers this year.",
+                        advanced: "A major software firm has announced the native integration of LLMs into its core operating system. This strategic move democratizes AI access, seamlessly blending generative capabilities into everyday workflows. Market analysts project this will drive a significant hardware upgrade cycle as consumers seek optimized systems."
+                    }
+                },
+                {
+                    title: "AI-Driven Cyber Attacks on the Rise",
+                    source: "Security Net",
+                    summary: {
+                        beginner: "Hackers use AI to write bad emails. They want to steal passwords.",
+                        intermediate: "Security experts say hackers are using AI to send 300% more fake emails to steal passwords.",
+                        advanced: "Cybersecurity monitoring indicates a 300% surge in sophisticated, AI-generated phishing campaigns designed to circumvent traditional threat detection."
+                    },
+                    background: "Hackers try to trick people with fake emails. AI helps them write perfect, believable emails with no spelling mistakes.",
+                    whyItMatters: "It is getting much harder to tell what is real and what is fake on the internet.",
+                    faq: "How can I stay safe? Always check the sender's email address and do not click strange links.",
+                    impact: "Cybersecurity companies will make more money as businesses buy protection software.",
+                    nextSteps: "Watch for new security software that uses 'good AI' to catch the 'bad AI'.",
+                    briefingScript: {
+                        beginner: "Watch out for bad emails. Hackers are using AI. The emails look very real. Do not click bad links.",
+                        intermediate: "Security experts issued a warning today. Hackers are using AI to write perfect fake emails to steal passwords. Attacks are up 300 percent. It is very hard to tell these emails from real ones. Because of this, cybersecurity companies are creating new tools. Remember to always check your email links carefully.",
+                        advanced: "Cybersecurity infrastructure is currently under strain due to a 300% increase in AI-driven phishing vectors. Threat actors are utilizing generative models to craft highly targeted, socially engineered attacks that bypass basic filters. Consequently, enterprise spending on advanced AI countermeasures is expected to spike aggressively."
+                    }
+                }
+            ],
+            economy: [
+                {
+                    title: "Central Bank Signals Imminent Rate Cuts",
+                    source: "Econ Tracker",
+                    summary: {
+                        beginner: "The bank will lower interest rates. Loans will be cheaper.",
+                        intermediate: "The central bank said it might lower interest rates soon because prices are not rising as fast.",
+                        advanced: "The central bank has signaled a dovish pivot, indicating potential baseline rate cuts in the next quarter amidst stabilizing inflation metrics."
+                    },
+                    background: "When prices go up too fast (inflation), banks raise rates to slow down spending. Now, prices are stable.",
+                    whyItMatters: "Borrowing money for a house or a business will become cheaper for everyone.",
+                    faq: "When will this happen? The bank hinted it could start as early as next month.",
+                    impact: "Stock markets usually go up when rates go down, as companies can borrow money easily.",
+                    nextSteps: "Watch the next inflation report to confirm prices are still stable.",
+                    briefingScript: {
+                        beginner: "The central bank will lower interest rates. Prices stopped going up too fast. Buying a house will be cheaper now. The stock market went up today.",
+                        intermediate: "In economy news, the central bank announced it might lower interest rates next month. This is because inflation, or rising prices, has finally slowed down. This is great news if you want to buy a house or start a business, because borrowing money will be cheaper. Stock markets are happy about this. Watch next month's inflation report for more clues.",
+                        advanced: "Macroeconomic indicators suggest the central bank is preparing for imminent rate cuts. Following consecutive months of cooling inflation, policymakers are adopting a dovish stance. This easing of monetary policy will reduce capital costs, likely stimulating corporate expansion and driving a bullish rally in equity markets over the medium term."
+                    }
+                },
+                {
+                    title: "Global Supply Chain Congestion Eases",
+                    source: "Trade Logistics",
+                    summary: {
+                        beginner: "Shipping things on boats is cheaper now. Ports are not busy.",
+                        intermediate: "Shipping costs have dropped back to normal levels as ports clear out old delays.",
+                        advanced: "Global freight indices show ocean shipping rates reverting to pre-pandemic baselines as critical port infrastructure clears historic bottlenecks."
+                    },
+                    background: "During the pandemic, shipping containers were stuck at ports. This makes shipping very expensive.",
+                    whyItMatters: "Cheaper shipping means stores can lower the prices of goods for customers.",
+                    faq: "Will things in stores get cheaper right away? It might take a few months for prices to change.",
+                    impact: "Retail stores will make better profits and might offer more sales.",
+                    nextSteps: "Watch for holiday sales to see if stores pass the savings to shoppers.",
+                    briefingScript: {
+                        beginner: "Shipping boats are moving fast again. Shipping is cheap. Stores will save money. Maybe prices will drop for the holidays.",
+                        intermediate: "Global supply chains are finally back to normal. Shipping delays at major ports are gone, and costs have dropped. During the pandemic, shipping was a nightmare. Now, cheaper shipping means stores save money. Hopefully, they will lower prices for all of us. Watch the upcoming holiday sales to see if things get cheaper.",
+                        advanced: "Supply chain logistics are normalizing rapidly. Major maritime ports have cleared extensive backlogs, driving freight rates down to historic baselines. This reduction in overhead logistics costs provides significant margin relief for the retail sector, potentially easing consumer price inflation heading into the crucial Q4 retail season."
+                    }
+                },
+                {
+                    title: "Labor Market Shows Unexpected Resilience",
+                    source: "Workforce Daily",
+                    summary: {
+                        beginner: "People are keeping their jobs. Not many people were fired.",
+                        intermediate: "Fewer people lost their jobs this week than experts expected.",
+                        advanced: "Initial jobless claims unexpectedly declined this week, demonstrating persistent labor market tightness despite broader macroeconomic headwinds."
+                    },
+                    background: "Mild inflation means people will keep spending money, keeping the economy healthy.",
+                    whyItMatters: "A strong job market means people will keep spending money, keeping the economy healthy.",
+                    faq: "Is this true for all jobs? Mostly in services and healthcare. Some tech jobs are still cutting back.",
+                    impact: "The overall economy looks safe from a sudden crash right now.",
+                    nextSteps: "Watch to see if companies start hiring more people next month.",
+                    briefingScript: {
+                        beginner: "The job market is strong. People are keeping their jobs. When people work, they buy things. This keeps the economy safe.",
+                        intermediate: "The job market surprised everyone today. Fewer people filed for unemployment than we expected. People were worried the economy was slowing down, but these numbers show strength. When people have jobs, they spend money, which keeps the economy healthy. Watch next month's hiring reports to see if this good trend continues.",
+                        advanced: "Labor market data defied bearish forecasts today as initial unemployment claims declined. This resilience highlights structural tightness in the workforce, particularly in the service sector. Sustained employment levels suggest that consumer spending will remain robust, mitigating fears of an imminent recessionary cycle."
+                    }
+                },
+                {
+                    title: "Housing Market Inventory Sees Modest Gain",
+                    source: "Real Estate Journal",
+                    summary: {
+                        beginner: "There are more houses for sale. Buyers have more choices.",
+                        intermediate: "There are 5% more homes for sale right now compared to last month.",
+                        advanced: "National real estate inventory expanded by 5% month-over-month, signaling a slight easing of historically constrained housing supply."
+                    },
+                    background: "For years, there were not enough houses for sale, making prices go extremely high.",
+                    whyItMatters: "More houses for sale gives buyers more choices and could stop prices from rising so fast.",
+                    faq: "Are houses getting cheaper? Not yet, but they are not getting more expensive as quickly.",
+                    impact: "Real estate companies and home builders might see steadier business.",
+                    nextSteps: "Watch to see if lower interest rates bring even more buyers into the market.",
+                    briefingScript: {
+                        beginner: "Good news if you want a house. There are 5 percent more homes for sale. Prices are not dropping yet, but they stopped going up so fast.",
+                        intermediate: "Good news for home buyers today. The number of homes for sale went up by 5 percent across the country. For years, there were too few homes, which made prices crazy. Now, buyers finally have more choices. Prices aren't dropping yet, but they are calming down. Watch to see what happens if interest rates fall soon.",
+                        advanced: "The housing market is showing early signs of rebalancing. Nationwide inventory expanded by 5%, providing much-needed liquidity to a historically tight market. While this influx hasn't triggered widespread price deflation, it has decelerated appreciation rates. Investors are closely monitoring how potential rate cuts will interact with this new supply."
+                    }
+                },
+                {
+                    title: "Emerging Markets Outpace Growth Forecasts",
+                    source: "Global Finance Post",
+                    summary: {
+                        beginner: "Some smaller countries are making a lot of money. They build tech parts.",
+                        intermediate: "Several countries in Southeast Asia are growing their economies faster than expected.",
+                        advanced: "Emerging markets in Southeast Asia have reported Q3 GDP expansion exceeding 6%, significantly outpacing developed market growth forecasts."
+                    },
+                    background: "These countries are building more technology parts and exporting them to the world.",
+                    whyItMatters: "It shows that global business is shifting towards new, developing regions.",
+                    faq: "Which countries are growing? Vietnam, Indonesia, and the Philippines are leading the way.",
+                    impact: "Global investors will put more money into these growing countries instead of older markets.",
+                    nextSteps: "Watch for new trade deals between these countries and the US or Europe.",
+                    briefingScript: {
+                        beginner: "Countries in Asia are growing fast. They make computer parts. Rich investors will send money to these countries.",
+                        intermediate: "Emerging markets are having a great year. Several Southeast Asian countries reported fast economic growth, beating expectations. They are doing well because they are making and exporting more tech parts. This matters because it shifts global wealth to new areas. Expect global investors to move more money into these regions soon.",
+                        advanced: "Emerging markets are significantly outperforming expectations. Key Southeast Asian economies reported Q3 GDP growth above 6%, driven heavily by tech manufacturing and export re-routing. This trend highlights a structural shift in global supply chains. Consequently, institutional capital is reallocating heavily toward these high-yield emerging sectors."
+                    }
+                }
+            ],
+            finance: [
+                {
+                    title: "S&P 500 Reaches All-Time High on Tech Rally",
+                    source: "Market Watcher",
+                    summary: {
+                        beginner: "The stock market went very high today. Tech companies did well.",
+                        intermediate: "The main US stock market index hit its highest price ever today.",
+                        advanced: "The S&P 500 closed at record highs, propelled by aggressive institutional buying within the semiconductor and software sectors."
+                    },
+                    background: "Technology companies have been making a lot of money, which makes people want to buy their stocks.",
+                    whyItMatters: "When the stock market goes up, people's retirement accounts grow, making them feel richer.",
+                    faq: "Is it too late to buy? Stock prices are very high, so some experts say to be careful.",
+                    impact: "More regular people might start investing their money in the stock market.",
+                    nextSteps: "Watch to see if tech companies report good profits next month to keep the prices up.",
+                    briefingScript: {
+                        beginner: "The stock market hit a record high today. Tech companies made a lot of money. This is good for your retirement. But be careful, prices are very high.",
+                        intermediate: "The stock market had a massive day today. The S&P 500 reached an all-time high, driven mostly by tech companies. Because tech companies are making a lot of money, investors are buying their stock. This is great news for retirement accounts. However, experts say to be careful because prices are very high right now. Watch next month's profit reports.",
+                        advanced: "Equity markets rallied to unprecedented levels today. The S&P 500 secured an all-time high, driven by robust momentum in the tech sector. This bullish sentiment drastically improves portfolio valuations, though analysts warn of potential over-extension. Market sustained growth will hinge heavily on upcoming quarterly earnings reports."
+                    }
+                }
+            ],
+            energy: [
+                {
+                    title: "Solar Power Hits Grid Parity in 5 New Nations",
+                    source: "Energy Monitor",
+                    summary: {
+                        beginner: "Solar power is cheap. In five new nations, it is as cheap as coal.",
+                        intermediate: "In five more countries, using solar panels is now officially cheaper than burning coal for electricity.",
+                        advanced: "Solar energy has achieved critical grid parity in five emerging economies. Levelized cost of energy for utility-scale solar is now undercutting coal."
+                    },
+                    background: "Solar panels used to be very expensive. Over the last ten years, the price to make them has dropped significantly.",
+                    whyItMatters: "Countries will naturally choose solar over coal to save money, helping the environment faster.",
+                    faq: "What happens when the sun sets? They still need batteries or other power sources for the night.",
+                    impact: "Coal mining companies will see a faster drop in sales globally.",
+                    nextSteps: "Watch to see if governments build larger battery stations to store the cheap daytime power.",
+                    briefingScript: {
+                        beginner: "Solar power is very cheap now. It is cheaper than coal. This is good for the earth. Countries will use more sun energy.",
+                        intermediate: "A huge milestone for energy today. Solar power is now officially cheaper than coal in five new developing nations. For years, solar was too expensive. Now, the prices have dropped so much that countries will choose solar simply to save money. This speeds up the global move away from fossil fuels.",
+                        advanced: "Solar energy has achieved critical grid parity in five emerging economies. Levelized cost of energy for utility-scale solar is now undercutting coal. This economic inflection point will organically accelerate the decommissioning of fossil fuel assets, driving massive capital expenditure into grid-scale battery storage solutions."
+                    }
+                }
+            ],
+            defense: [
+                {
+                    title: "NATO Unveils Modernized Cyber Defense Command",
+                    source: "Defense Post",
+                    summary: {
+                        beginner: "NATO made a new internet team. They protect computers from bad hackers.",
+                        intermediate: "The NATO alliance opened a special headquarters just to fight internet attacks.",
+                        advanced: "NATO has established a modernized Cyber Defense Command to counter state-sponsored digital threats."
+                    },
+                    background: "Wars are no longer just fought with tanks. Countries now attack each other's internet, banks, and power grids.",
+                    whyItMatters: "It shows that protecting computers is now as important as protecting physical borders.",
+                    faq: "Who are they fighting? Mostly hackers working for rival governments.",
+                    impact: "Governments will spend billions of dollars hiring smart computer programmers for defense.",
+                    nextSteps: "Watch for reports of cyber attacks being blocked by this new group.",
+                    briefingScript: {
+                        beginner: "NATO made a new internet team. They protect computers from bad hackers. Fighting on the internet is a big deal now.",
+                        intermediate: "NATO has officially opened a brand-new Cyber Defense Command center. Today, wars are fought on the internet, attacking banks and power grids. NATO realizes that protecting digital borders is just as important as physical ones. This center will protect critical infrastructure from rival governments.",
+                        advanced: "NATO has established a modernized Cyber Defense Command to counter state-sponsored digital threats. Acknowledging cyberspace as a primary operational domain, the alliance is pivoting resources from kinetic defense to digital infrastructure protection. This signifies a massive upcoming surge in government cybersecurity contracting."
+                    }
+                }
+            ]
+        };
+        window.newsData = newsData;
+
+        // --- Vocabulary Data ---
+        var vocabData = [
+            { word: "Hawkish", korean: "매파적인 (금리 인상을 지지하는)", english: "Favoring higher interest rates to keep inflation in check.", example: "The central bank's hawkish comments caused stock prices to drop." },
+            { word: "Grid Parity", korean: "그리드 패리티 (신재생 발전단가 균형점)", english: "When green energy costs the same or less than standard energy.", example: "Solar power finally reached grid parity in several new countries." },
+            { word: "Inflation", korean: "인플레이션 (물가 상승)", english: "A general increase in prices and fall in the purchasing value of money.", example: "High inflation makes everyday goods more expensive for everyone." },
+            { word: "Supply Chain", korean: "공급망", english: "The sequence of processes involved in the production and distribution of goods.", example: "The global supply chain was disrupted, causing shipping delays." },
+            { word: "Geopolitical", korean: "지정학적인", english: "Relating to politics and international relations influenced by geography.", example: "Geopolitical tensions in the region caused global oil prices to rise." }
+        ];
+        window.vocabData = vocabData;
+
+        // --- Key Vocabulary for Speaking (5-8 Mapped Speaking Terms Per Category) ---
+        var categoryVocabulary = {
+            ai: [
+                { word: "Quantum", korean: "양자 (양자 역학의)", english: "Relating to quantum mechanics, processing multi-path logic states simultaneously.", example: "Next-gen quantum chips process data exceptionally fast.", speakingPhrase: "I'd like to emphasize that the quantum processing aspect is a total game-changer." },
+                { word: "Architecture", korean: "디지털 구조, 아키텍처", english: "The structural design and computational blueprint of hardware systems.", example: "This hardware architecture requires near-absolute zero temperatures.", speakingPhrase: "When we look closely at the underlying architecture of this system, we see..." },
+                { word: "Regulatory", korean: "규제의, 법적인 단속의", english: "Relating to laws, audits, and official policies over software deployment.", example: "Europe finalized a comprehensive regulatory framework for generative AI.", speakingPhrase: "We need to monitor these upcoming regulatory changes as they shift global policies." },
+                { word: "Framework", korean: "체계, 법적 뼈대", english: "A structured set of official rules or guidelines used to govern operations.", example: "The regional assembly finalized their AI framework this morning.", speakingPhrase: "This framework outlines exactly how developers must audit their parameters." },
+                { word: "Actuators", korean: "액추에이터 (구동 조절 장치)", english: "Mechanical components responsible for moving or controlling a physical robotic asset.", example: "High-efficiency actuators reduce aggregate robotic battery consumption.", speakingPhrase: "By improving the responsiveness of these hardware actuators, the robots operate much longer." },
+                { word: "Circumvent", korean: "우회하다, 회피하다", english: "To bypass, find a path around, or avoid a security filter or rule.", example: "The bad actors continuously look for ways to circumvent cybersecurity grids.", speakingPhrase: "It is crucial to block any attempts to circumvent our baseline security settings." }
+            ],
+            economy: [
+                { word: "Dovish", korean: "비둘기파적인 (금리 인하 및 경기 부양을 지지하는)", english: "Favoring lower interest rates to encourage borrowing and business expansion.", example: "The central bank signaled a dovish pivot today.", speakingPhrase: "Given the central bank's dovish stance, analysts expect borrowing costs to drop soon." },
+                { word: "Inflation", korean: "인플레이션 (지속적인 물가 상승)", english: "A general, steady increase in consumer prices and fall in purchasing value.", example: "cooling indicators prove inflation metrics are stabilizing.", speakingPhrase: "This cooling of inflation will restore crucial purchasing power to average buyers." },
+                { word: "Supply Chain", korean: "원자재 공급망", english: "The network of production, logistics, and material delivery channels.", example: "The supply chain bottlenecks have cleared, easing shipping rates.", speakingPhrase: "If we analyze the global supply chain bottlenecks, we see that shipping rates dropped." },
+                { word: "Resilience", korean: "회복력, 강한 탄력성", english: "The robust capability of a system to withstand external stress or crisis.", example: "The job market continues to show unexpected resilience.", speakingPhrase: "This remarkable labor resilience indicates that consumer demand is fundamentally solid." },
+                { word: "Inventory", korean: "재고 자산", english: "A complete list of houses, commodities, or parts available for sale.", example: "Real estate inventory expanded by five percent nationwide.", speakingPhrase: "An increase in housing inventory gives buyers much greater negotiating power." },
+                { word: "Macroeconomic", korean: "거시 경제학적인 (나라 전체 규모의)", english: "Relating to large-scale, nationwide economic indicators like GDP or inflation.", example: "These macroeconomic indicators hint at safe rate cuts.", speakingPhrase: "From a macroeconomic perspective, lowering interest rates is highly favorable." }
+            ],
+            finance: [
+                { word: "Bullish", korean: "강세장의, 주가 상승을 낙관하는", english: "Characterized by optimistic expectations or rising equity prices.", example: "Semiconductor profits triggered a bullish stock rally today.", speakingPhrase: "I am feeling highly bullish about semiconductor valuations over the next year." },
+                { word: "Equity", korean: "주식 자산, 지분 가치", english: "Value of company shares and assets traded in public markets.", example: "Expect significant movement in tech equity valuations.", speakingPhrase: "We need to rebalance our equity exposure before the next quarterly report." },
+                { word: "Valuation", korean: "기업 가치 평가액", english: "An estimation of how much a public company or trading asset is worth.", example: "High stock valuations are backed by actual corporate earnings.", speakingPhrase: "We should monitor these valuations closely as they touch historical highs." },
+                { word: "Rally", korean: "시장 가격의 반등, 랠리", english: "A period of sustained, sharp price increases across public stock indices.", example: "The S&P 500 secured an all-time high on a tech rally.", speakingPhrase: "The recent tech rally has dramatically improved public retirement portfolios." },
+                { word: "Dividend", korean: "주주 배당금", english: "A sum of money paid regularly by a public firm to its shareholders.", example: "The tech giant decided to distribute higher dividends to investors.", speakingPhrase: "If you prioritize passive cash flows, focus on firms with solid dividend payouts." },
+                { word: "Portfolio", korean: "투자 포트폴리오", english: "A complete collection of financial investments held by an individual or fund.", example: "Diversifying your portfolio helps reduce exposure to volatility.", speakingPhrase: "Diversifying your investment portfolio is the most effective way to manage market risk." }
+            ],
+            energy: [
+                { word: "Grid Parity", korean: "그리드 패리티 (신재생 에너지가 화석연료와 발전 원가가 같아지는 균형점)", english: "When clean power costs the same or less than fossil fuel generation.", example: "Solar power has achieved grid parity in several emerging nations.", speakingPhrase: "Reaching grid parity is the ultimate turning point for renewable technologies." },
+                { word: "Renewable", korean: "신재생 가능한", english: "Energy resources that naturally replenish and do not deplete when consumed.", example: "Governments are directing capital toward renewable energy systems.", speakingPhrase: "The global transition to renewable sources is accelerating rapidly." },
+                { word: "Plummet", korean: "급락하다, 수직으로 떨어지다", english: "To drop or fall straight down at a very high velocity.", example: "Solar panel manufacturing costs have plummeted by eighty percent.", speakingPhrase: "As manufacturing costs continue to plummet, solar power becomes highly accessible." },
+                { word: "Decommission", korean: "가동을 중단하고 폐쇄하다", english: "To officially take a utility generator or coal plant out of active service.", example: "The savings will accelerate plans to decommission local coal plants.", speakingPhrase: "We are preparing to decommission several outdated fossil fuel generators this year." },
+                { word: "Infrastructure", korean: "기반 시설, 인프라", english: "The basic physical grids, systems, and structures needed for national operation.", example: "The power infrastructure needs massive grid-scale battery updates.", speakingPhrase: "To handle renewable loads, we need to upgrade our transmission infrastructure." },
+                { word: "Utility-scale", korean: "유틸리티 규모의 (대규모 상업용 발전의)", english: "Large-scale commercial power facilities designed to support the public grid.", example: "They built a massive utility-scale wind farm off the coast.", speakingPhrase: "Investing in utility-scale projects is far more cost-effective than residential options." }
+            ],
+            defense: [
+                { word: "Cyber warfare", korean: "사이버 전쟁, 해킹 교전", english: "The strategic use of computers and networks to attack a country.", example: "Alliance nations opened a command center to combat cyber warfare.", speakingPhrase: "We must treat modern cyber warfare as a primary threat vector." },
+                { word: "State-sponsored", korean: "국가 배후의, 정부 지원을 받는", english: "Secretly organized, funded, or authorized by a national government.", example: "Hackers launched state-sponsored attacks against the utility network.", speakingPhrase: "This was a highly organized, state-sponsored cyber espionage campaign." },
+                { word: "Kinetic", korean: "물리적인 실질 타격의", english: "Relating to physical forces and movement, as opposed to cyber-based conflicts.", example: "NATO is reallocating defense funding from kinetic assets to digital grids.", speakingPhrase: "We cannot ignore kinetic weapons, but cyber shields are equally vital today." },
+                { word: "Alliance", korean: "군사 동맹, 우방 연합", english: "An international union or association formed for mutual military defense.", example: "The NATO alliance signed a mutual cybersecurity defense pact.", speakingPhrase: "Our strength rests in maintaining active security coordination with our alliance." },
+                { word: "Cybersecurity", korean: "정보 보안, 사이버 보안", english: "Protecting networks, devices, and electronic data from criminal attacks.", example: "Public defense budgets are focusing heavily on cybersecurity.", speakingPhrase: "To prevent utility disruptions, we must prioritize cybersecurity frameworks." },
+                { word: "Pentagon", korean: "펜타곤 (미 국방부 의사결정체)", english: "The headquarters of the United States Department of Defense.", example: "The Pentagon issued an alert regarding critical supply chain nodes.", speakingPhrase: "The Pentagon's recent strategy brief highlights these severe infrastructure risks." }
+            ]
+        };
+        window.categoryVocabulary = categoryVocabulary;
+
+        var fallbackVocab = [
+            { word: "Hawkish", korean: "매파적인 (금리 인상을 지지하는)", english: "Favoring higher interest rates to keep inflation in check.", example: "The central bank's hawkish comments caused stock prices to drop.", speakingPhrase: "We must look closely for any hawkish sentiment in next week's policy statements." },
+            { word: "Grid Parity", korean: "그리드 패리티 (신재생 발전단가 균형점)", english: "When green energy costs the same or less than standard energy.", example: "Solar power finally reached grid parity in several new countries.", speakingPhrase: "Reaching grid parity will completely alter how we distribute global power assets." },
+            { word: "Inflation", korean: "인플레이션 (물가 상승)", english: "A general increase in prices and fall in the purchasing value of money.", example: "High inflation makes everyday goods more expensive for everyone.", speakingPhrase: "We must find a strategic way to counter this rising inflation trend." },
+            { word: "Supply Chain", korean: "공급망", english: "The sequence of processes involved in the production and distribution of goods.", example: "The global supply chain was disrupted, causing shipping delays.", speakingPhrase: "This change will inevitably create severe supply chain delays in shipping lanes." },
+            { word: "Geopolitical", korean: "지정학적인", english: "Relating to politics and international relations influenced by geography.", example: "Geopolitical tensions in the region caused global oil prices to rise.", speakingPhrase: "From a geopolitical perspective, we should prepare for structural shifts." }
+        ];
+        window.fallbackVocab = fallbackVocab;
+
+        // Set today's date in the header
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateElement = document.getElementById('current-date');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            dateElement.textContent = today.toLocaleDateString('en-US', options);
+
+            // --- State Management ---
+            let currentEnglishLevel = localStorage.getItem('englishLevel') || 'intermediate';
+            const synth = window.speechSynthesis;
+            let currentUtterance = null;
+            let activeStory = null;
+
+            // --- Custom UI Handlers (Replaces alert & confirm) ---
+            function showToast(message) {
+                const toast = document.getElementById('toast-container');
+                toast.textContent = message;
+                toast.classList.add('toast-show');
+                setTimeout(() => {
+                    toast.classList.remove('toast-show');
+                }, 3000);
+            }
+
+            function showConfirm(message, onConfirm) {
+                const modal = document.getElementById('confirm-modal');
+                const msgElement = document.getElementById('confirm-msg');
+                const yesBtn = document.getElementById('confirm-yes');
+                const noBtn = document.getElementById('confirm-no');
+
+                msgElement.textContent = message;
+                modal.style.display = 'flex';
+
+                yesBtn.onclick = null;
+                noBtn.onclick = null;
+
+                yesBtn.onclick = () => {
+                    modal.style.display = 'none';
+                    onConfirm();
+                };
+
+                noBtn.onclick = () => {
+                    modal.style.display = 'none';
+                };
+            }
+
+            // --- Clipboard Logic ---
+            function copyToClipboard(text, successMsg) {
+                const msg = successMsg || "Briefing copied to clipboard.";
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast(msg);
+                    }).catch(err => {
+                        fallbackCopyTextToClipboard(text, msg);
+                    });
+                } else {
+                    fallbackCopyTextToClipboard(text, msg);
+                }
+            }
+
+            function fallbackCopyTextToClipboard(text, successMsg) {
+                const msg = successMsg || "Briefing copied to clipboard.";
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                
+                textArea.style.top = "0";
+                textArea.style.left = "0";
+                textArea.style.position = "fixed";
+
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        showToast(msg);
+                    } else {
+                        showToast("Failed to copy briefing.");
+                    }
+                } catch (err) {
+                    showToast("Failed to copy briefing.");
+                }
+
+                document.body.removeChild(textArea);
+            }
+
+            // --- Briefing Confidence Score Calculation ---
+            function calculateConfidenceScore(story) {
+                const key = story.title + "|" + story.source;
+                let score = 0;
+                
+                // 1. Read check (+20)
+                const readList = JSON.parse(localStorage.getItem('readBriefings') || '[]');
+                const hasRead = readList.some(item => item.key === key);
+                if (hasRead) score += 20;
+
+                // 2. Saved Vocabulary check (+20)
+                const savedVocab = JSON.parse(localStorage.getItem('savedVocab') || '[]');
+                const currentCategoryVocabs = categoryVocabulary[story.category] || fallbackVocab;
+                const hasSavedVocab = currentCategoryVocabs.some(vocabItem => 
+                    savedVocab.some(savedItem => savedItem.word.toLowerCase() === vocabItem.word.toLowerCase())
+                );
+                if (hasSavedVocab) score += 20;
+
+                // 3. Completed Quiz check (+20)
+                const quizHistory = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+                const hasCompletedQuiz = quizHistory.some(item => item.title === story.title);
+                if (hasCompletedQuiz) score += 20;
+
+                // 4. Opened Practice Mode check (+20)
+                const practiceHistory = JSON.parse(localStorage.getItem('practiceHistory') || '[]');
+                const hasOpenedPractice = practiceHistory.some(item => item.title === story.title);
+                if (hasOpenedPractice) score += 20;
+
+                // 5. Copied Speaker Notes check (+20)
+                const copiedSpeakerNotes = JSON.parse(localStorage.getItem('copiedSpeakerNotes') || '[]');
+                const hasCopiedNotes = copiedSpeakerNotes.includes(key);
+                if (hasCopiedNotes) score += 20;
+
+                let message = "";
+                if (score <= 30) {
+                    message = "Read the briefing first.";
+                } else if (score <= 60) {
+                    message = "You understand the basics.";
+                } else if (score <= 80) {
+                    message = "You are ready to explain the main points.";
+                } else {
+                    message = "You are ready to brief others confidently.";
+                }
+
+                return { score, message, hasRead, hasSavedVocab, hasCompletedQuiz, hasOpenedPractice, hasCopiedNotes };
+            }
+
+            function updateConfidenceScoreUI(story) {
+                const result = calculateConfidenceScore(story);
+                
+                const pctEl = document.getElementById('confidence-percentage');
+                const msgEl = document.getElementById('confidence-message');
+                const barEl = document.getElementById('confidence-bar');
+                
+                if (pctEl && msgEl && barEl) {
+                    pctEl.textContent = `${result.score}%`;
+                    msgEl.textContent = result.message;
+                    barEl.style.width = `${result.score}%`;
+                    
+                    document.getElementById('check-read').textContent = result.hasRead ? "✅" : "❌";
+                    document.getElementById('check-vocab').textContent = result.hasSavedVocab ? "✅" : "❌";
+                    document.getElementById('check-quiz').textContent = result.hasCompletedQuiz ? "✅" : "❌";
+                    document.getElementById('check-practice').textContent = result.hasOpenedPractice ? "✅" : "❌";
+                    document.getElementById('check-speaker').textContent = result.hasCopiedNotes ? "✅" : "❌";
+                }
+            }
+
+            // --- Clickable Vocabulary Modal Logic ---
+            function showVocabModalPopup(wordObj) {
+                const modal = document.getElementById('vocab-modal');
+                document.getElementById('vmodal-title').textContent = wordObj.word;
+                document.getElementById('vmodal-korean').textContent = wordObj.korean;
+                document.getElementById('vmodal-english').textContent = wordObj.english;
+                document.getElementById('vmodal-example').textContent = `"${wordObj.example}"`;
+
+                modal.style.display = 'flex';
+
+                document.getElementById('vmodal-close').onclick = () => {
+                    modal.style.display = 'none';
+                };
+
+                const saveBtn = document.getElementById('vmodal-save');
+                saveBtn.onclick = () => {
+                    saveWord(wordObj);
+                    modal.style.display = 'none';
+                };
+            }
+
+            // Highlights study vocabulary keywords inside text rendering
+            function highlightVocabulary(text) {
+                if (typeof text !== 'string') return text;
+                let highlighted = text;
+                vocabData.forEach(item => {
+                    const regex = new RegExp(`\\b(${item.word})\\b`, 'gi');
+                    highlighted = highlighted.replace(regex, `<span class="vocab-highlight" data-word="${item.word}">$1</span>`);
+                });
+                return highlighted;
+            }
+
+            // Binds event listeners to dynamically injected highlights
+            function bindVocabHighlights() {
+                document.querySelectorAll('.vocab-highlight').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const wordStr = el.getAttribute('data-word');
+                        const wordObj = vocabData.find(v => v.word.toLowerCase() === wordStr.toLowerCase());
+                        if (wordObj) {
+                            showVocabModalPopup(wordObj);
+                        }
+                    });
+                });
+            }
+
+            // --- Streak & Reading Progress Logic ---
+            function getStreak() {
+                const streakData = JSON.parse(localStorage.getItem('studyStreak') || '{"currentStreak": 0, "lastReadDate": ""}');
+                const todayStr = new Date().toLocaleDateString('en-US');
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toLocaleDateString('en-US');
+
+                if (streakData.lastReadDate === todayStr || streakData.lastReadDate === yesterdayStr) {
+                    return streakData.currentStreak;
+                } else {
+                    return 0; 
+                }
+            }
+
+            function updateStreakOnRead(todayStr) {
+                let streakData = JSON.parse(localStorage.getItem('studyStreak') || '{"currentStreak": 0, "lastReadDate": ""}');
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toLocaleDateString('en-US');
+
+                if (streakData.lastReadDate === todayStr) {
+                    // Already read today
+                } else if (streakData.lastReadDate === yesterdayStr) {
+                    streakData.currentStreak += 1;
+                    streakData.lastReadDate = todayStr;
+                } else {
+                    streakData.currentStreak = 1;
+                    streakData.lastReadDate = todayStr;
+                }
+                localStorage.setItem('studyStreak', JSON.stringify(streakData));
+                updateStreakDisplay();
+            }
+
+            function updateStreakDisplay() {
+                const streakCountEl = document.getElementById('streak-count');
+                if (streakCountEl) {
+                    streakCountEl.textContent = getStreak();
+                }
+            }
+
+            function isStoryRead(story) {
+                const key = story.title + "|" + story.source;
+                const readList = JSON.parse(localStorage.getItem('readBriefings') || '[]');
+                return readList.some(item => item.key === key);
+            }
+
+            function markBriefingAsRead(story) {
+                const key = story.title + "|" + story.source;
+                let readList = JSON.parse(localStorage.getItem('readBriefings') || '[]');
+                const todayStr = new Date().toLocaleDateString('en-US');
+                
+                if (!readList.some(item => item.key === key)) {
+                    readList.push({ key: key, date: todayStr });
+                    localStorage.setItem('readBriefings', JSON.stringify(readList));
+                    
+                    updateStreakOnRead(todayStr);
+                    renderFeaturedStory();
+                    updateIntensityUI();
+                }
+            }
+
+            // --- Quiz LocalStorage Integration ---
+            function getQuizHistory() {
+                return JSON.parse(localStorage.getItem('quizHistory') || '[]');
+            }
+
+            function saveQuizResult(storyTitle, score, total) {
+                const history = getQuizHistory();
+                const todayStr = new Date().toLocaleDateString('en-US');
+                history.push({
+                    title: storyTitle,
+                    score: score,
+                    total: total,
+                    date: todayStr
+                });
+                localStorage.setItem('quizHistory', JSON.stringify(history));
+            }
+
+            // --- Speaking Practice LocalStorage Integration ---
+            function getPracticeHistory() {
+                return JSON.parse(localStorage.getItem('practiceHistory') || '[]');
+            }
+
+            function savePracticeResult(storyTitle, checkedCount, totalCount) {
+                const history = getPracticeHistory();
+                const todayStr = new Date().toLocaleDateString('en-US');
+                history.push({
+                    title: storyTitle,
+                    checked: checkedCount,
+                    total: totalCount,
+                    date: todayStr
+                });
+                localStorage.setItem('practiceHistory', JSON.stringify(history));
+            }
+
+            // --- Vocabulary Storage Helpers ---
+            function saveWord(wordObj) {
+                let saved = getSavedWords();
+                if (!saved.some(w => w.word.toLowerCase() === wordObj.word.toLowerCase())) {
+                    const datedWord = { ...wordObj, savedDate: new Date().toLocaleDateString('en-US') };
+                    saved.push(datedWord);
+                    localStorage.setItem('savedVocab', JSON.stringify(saved));
+                    showToast(`"${wordObj.word}" has been saved!`);
+                    
+                    // Dynamic confidence score update
+                    if (activeStory) {
+                        updateConfidenceScoreUI(activeStory);
+                    }
+                } else {
+                    showToast(`"${wordObj.word}" is already saved.`);
+                }
+            }
+
+            function saveAllVocabulary(vocabList) {
+                let saved = getSavedWords();
+                let addedCount = 0;
+                let duplicateCount = 0;
+                const todayStr = new Date().toLocaleDateString('en-US');
+
+                vocabList.forEach(item => {
+                    const isDuplicate = saved.some(w => w.word.toLowerCase() === item.word.toLowerCase());
+                    if (isDuplicate) {
+                        duplicateCount++;
+                    } else {
+                        saved.push({
+                            word: item.word,
+                            korean: item.korean,
+                            english: item.english,
+                            example: item.example,
+                            savedDate: todayStr
+                        });
+                        addedCount++;
+                    }
+                });
+
+                if (addedCount > 0) {
+                    localStorage.setItem('savedVocab', JSON.stringify(saved));
+                    loadSavedVocabView();
+                    showToast(`Saved ${addedCount} speaking words! (${duplicateCount} duplicate words skipped)`);
+                    
+                    // Dynamic confidence score update
+                    if (activeStory) {
+                        updateConfidenceScoreUI(activeStory);
+                    }
+                } else {
+                    showToast("All these words are already in your saved vocabulary list.");
+                }
+            }
+
+            // --- Daily Briefing Review Logic ---
+            function loadReviewView() {
+                const todayStr = new Date().toLocaleDateString('en-US');
+                const reviewContent = document.getElementById('review-content');
+                
+                const readList = JSON.parse(localStorage.getItem('readBriefings') || '[]');
+                const todayReadCount = readList.filter(item => item.date === todayStr).length;
+
+                const progressHtml = `
+                    <div class="detail-section" style="background-color: #edfcf2; border-left: 4px solid #28a745;">
+                        <div class="detail-heading" style="color: #1e7e34; margin-bottom: 6px;">📈 Today's Progress</div>
+                        <p class="detail-text" style="font-weight: 600;">You have completed <span style="color: #28a745; font-size: 1.15rem; font-weight: 800;">${todayReadCount}</span> briefing(s) today! Keep up the good work.</p>
+                    </div>
+                `;
+
+                const quizHistory = getQuizHistory().filter(q => q.date === todayStr);
+                let quizHtml = '';
+                if (quizHistory.length === 0) {
+                    quizHtml = `
+                        <div style="text-align: center; padding: 24px 12px; color: var(--text-muted);">
+                            <div style="font-size: 2.2rem; margin-bottom: 8px;">📝</div>
+                            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 4px;">No Quizzes Completed Today</div>
+                            <div style="font-size: 0.85rem; max-width: 240px; margin: 0 auto; line-height: 1.4;">
+                                Challenge your understanding! Open any story's detailed page and tap "Start Quiz" to test yourself.
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const totalScore = quizHistory.reduce((sum, item) => sum + item.score, 0);
+                    const totalQuestions = quizHistory.reduce((sum, item) => sum + item.total, 0);
+                    const avgPct = Math.round((totalScore / totalQuestions) * 100);
+
+                    quizHtml = `
+                        <p class="detail-text" style="font-weight: 600; margin-bottom: 4px;">Completed Quizzes: ${quizHistory.length}</p>
+                        <p class="detail-text" style="font-weight: 600; margin-bottom: 12px; color: var(--accent-color);">Average Daily Accuracy: ${avgPct}%</p>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                    `;
+                    quizHistory.forEach(q => {
+                        quizHtml += `
+                            <div style="font-size: 0.9rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                                <span style="font-weight: 700; color: var(--text-main);">${q.title}</span>
+                                <div style="color: var(--accent-color); font-weight: 600; margin-top: 2px;">Score: ${q.score} / ${q.total} (${Math.round((q.score/q.total)*100)}%)</div>
+                            </div>
+                        `;
+                    });
+                    quizHtml += '</div>';
+                }
+
+                const quizSectionHtml = `
+                    <div class="detail-section">
+                        <div class="detail-heading" style="margin-bottom: 8px;">📝 Daily Quiz Performance</div>
+                        ${quizHtml}
+                    </div>
+                `;
+
+                // Add Speaking Practice results to Daily Review
+                const practiceHistory = getPracticeHistory().filter(p => p.date === todayStr);
+                let practiceHtml = '';
+                if (practiceHistory.length === 0) {
+                    practiceHtml = `
+                        <div style="text-align: center; padding: 24px 12px; color: var(--text-muted);">
+                            <div style="font-size: 2.2rem; margin-bottom: 8px;">🎙️</div>
+                            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 4px;">No Speaking Practices Completed Today</div>
+                            <div style="font-size: 0.85rem; max-width: 240px; margin: 0 auto; line-height: 1.4;">
+                                Strengthen your fluency! Open any detailed briefing page and tap "🎙️ Practice Mode" to practice speaking.
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    practiceHtml = `
+                        <p class="detail-text" style="font-weight: 600; margin-bottom: 12px; color: var(--accent-color);">Completed Speaking Practices: ${practiceHistory.length}</p>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                    `;
+                    practiceHistory.forEach(p => {
+                        practiceHtml += `
+                            <div style="font-size: 0.9rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                                <span style="font-weight: 700; color: var(--text-main);">${p.title}</span>
+                                <div style="color: var(--accent-color); font-weight: 600; margin-top: 2px;">Self-Check: ${p.checked} / ${p.total} checklist goals met</div>
+                            </div>
+                        `;
+                    });
+                    practiceHtml += '</div>';
+                }
+
+                const practiceSectionHtml = `
+                    <div class="detail-section">
+                        <div class="detail-heading" style="margin-bottom: 8px;">🎙️ Daily Speaking Practice</div>
+                        ${practiceHtml}
+                    </div>
+                `;
+
+                const biggestStoryHtml = `
+                    <div class="detail-section">
+                        <div class="detail-heading" style="margin-bottom: 8px;">📖 Today's Biggest Story</div>
+                        <span class="story-source">${featuredStory.source}</span>
+                        <h3 class="story-card-title" style="margin-top: 4px; margin-bottom: 8px;">${featuredStory.title}</h3>
+                        <p class="detail-text">${highlightVocabulary(getText(featuredStory.summary))}</p>
+                        <div style="background-color: var(--bg-color); padding: 12px; border-radius: 8px; margin-top: 12px;">
+                            <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-color); text-transform: uppercase;">Why it matters today</span>
+                            <p style="font-size: 0.9rem; margin-top: 4px; color: var(--text-main); line-height: 1.5;">${highlightVocabulary(getText(featuredStory.whyItMatters))}</p>
+                        </div>
+                    </div>
+                `;
+
+                const { intensities, topCategory } = calculateIssueIntensity();
+                let focusHtml = '';
+                if (topCategory && intensities[topCategory]) {
+                    const data = intensities[topCategory];
+                    const focusStories = newsData[topCategory].slice(0, 3); 
+                    let focusStoriesHtml = '';
+                    focusStories.forEach(story => {
+                        focusStoriesHtml += `
+                            <li style="margin-bottom: 8px; font-size: 0.9rem; line-height: 1.4; color: var(--text-main);">
+                                <strong>${story.title}</strong> <span style="color: var(--accent-color); font-size: 0.8rem; font-weight: 600;">(${story.source})</span>
+                            </li>
+                        `;
+                    });
+                    focusHtml = `
+                        <div class="detail-section" style="border-left: 4px solid var(--accent-color);">
+                            <div class="detail-heading" style="margin-bottom: 8px;">🎯 Special Focus: ${categoryNames[topCategory]}</div>
+                            <p class="detail-text" style="font-weight: 600; margin-bottom: 8px;">Sector Intensity Score: ${data.score} / 100</p>
+                            <p class="detail-text" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-color); font-weight: 700; margin-bottom: 6px;">Key Briefing Indicators:</p>
+                            <ul style="padding-left: 18px; margin-bottom: 4px;">
+                                ${focusStoriesHtml}
+                            </ul>
+                        </div>
+                    `;
+                }
+
+                const savedBriefings = getSavedBriefings().filter(b => b.savedDate === todayStr);
+                let savedBriefingsHtml = '';
+                if (savedBriefings.length === 0) {
+                    savedBriefingsHtml = `<p class="detail-text" style="color: var(--text-muted); font-style: italic;">No briefings saved today.</p>`;
+                } else {
+                    savedBriefingsHtml = '<ul style="padding-left: 18px;">';
+                    savedBriefings.forEach(b => {
+                        savedBriefingsHtml += `<li style="margin-bottom: 6px; font-size: 0.9rem; line-height: 1.4;"><strong>${b.title}</strong> <span style="color: var(--text-muted); font-size: 0.8rem;">(${b.source})</span></li>`;
+                    });
+                    savedBriefingsHtml += '</ul>';
+                }
+                const savedSectionHtml = `
+                    <div class="detail-section">
+                        <div class="detail-heading" style="margin-bottom: 8px;">💾 Saved Briefings (Today)</div>
+                        ${savedBriefingsHtml}
+                    </div>
+                `;
+
+                const savedVocab = getSavedWords().filter(v => v.savedDate === todayStr);
+                let savedVocabHtml = '';
+                if (savedVocab.length === 0) {
+                    savedVocabHtml = `<p class="detail-text" style="color: var(--text-muted); font-style: italic;">No vocabulary saved today.</p>`;
+                } else {
+                    savedVocabHtml = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+                    savedVocab.forEach(v => {
+                        savedVocabHtml += `
+                            <div style="font-size: 0.9rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                                <span class="vocab-word" style="color: var(--accent-color); font-weight: 700;">${v.word}</span> - <span style="font-weight: 600;">${v.korean}</span>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin-top: 2px;">"${v.example}"</div>
+                            </div>
+                        `;
+                    });
+                    savedVocabHtml += '</div>';
+                }
+                const vocabSectionHtml = `
+                    <div class="detail-section">
+                        <div class="detail-heading" style="margin-bottom: 8px;">📚 Saved Vocabulary (Today)</div>
+                        ${vocabSectionHtml}
+                    </div>
+                `;
+
+                reviewContent.innerHTML = progressHtml + quizSectionHtml + practiceSectionHtml + biggestStoryHtml + focusHtml + savedSectionHtml + vocabSectionHtml;
+                bindVocabHighlights();
+
+                // Clipboard Copy
+                const copyReviewBtn = document.getElementById('copy-review-btn');
+                copyReviewBtn.onclick = () => {
+                    let textSummary = `=== GLOBAL BRIEFING DAILY REVIEW - ${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} ===\n\n`;
+                    
+                    textSummary += `[TODAY'S STUDY STATUS]\n`;
+                    textSummary += `Completed Briefings: ${todayReadCount}\n\n`;
+
+                    textSummary += `[DAILY QUIZ PERFORMANCE TODAY]\n`;
+                    if (quizHistory.length === 0) {
+                        textSummary += `No quizzes completed today.\n`;
+                    } else {
+                        const totalScore = quizHistory.reduce((sum, item) => sum + item.score, 0);
+                        const totalQuestions = quizHistory.reduce((sum, item) => sum + item.total, 0);
+                        const avgPct = Math.round((totalScore / totalQuestions) * 100);
+                        textSummary += `Completed Quizzes: ${quizHistory.length}\n`;
+                        textSummary += `Average Daily Accuracy: ${avgPct}%\n`;
+                        quizHistory.forEach((q, index) => {
+                            textSummary += ` - [${index + 1}] ${q.title} (Score: ${q.score}/${q.total})\n`;
+                        });
+                    }
+                    textSummary += `\n`;
+
+                    textSummary += `[DAILY SPEAKING PRACTICE TODAY]\n`;
+                    if (practiceHistory.length === 0) {
+                        textSummary += `No speaking practices completed today.\n`;
+                    } else {
+                        textSummary += `Completed Practices: ${practiceHistory.length}\n`;
+                        practiceHistory.forEach((p, index) => {
+                            textSummary += ` - [${index + 1}] ${p.title} (Self-Check: ${p.checked}/${p.total})\n`;
+                        });
+                    }
+                    textSummary += `\n`;
+
+                    textSummary += `[TODAY'S BIGGEST STORY]\n`;
+                    textSummary += `Title: ${featuredStory.title}\n`;
+                    textSummary += `Source: ${featuredStory.source}\n`;
+                    textSummary += `Summary: ${getText(featuredStory.summary)}\n`;
+                    textSummary += `Why it Matters: ${getText(featuredStory.whyItMatters)}\n\n`;
+
+                    if (topCategory && intensities[topCategory]) {
+                        textSummary += `[SPECIAL FOCUS: ${categoryNames[topCategory].toUpperCase()}]\n`;
+                        textSummary += `Intensity Score: ${intensities[topCategory].score} / 100\n`;
+                        textSummary += `Top Briefings:\n`;
+                        newsData[topCategory].slice(0, 3).forEach((s, index) => {
+                            textSummary += ` - ${s.title} (${s.source})\n   Summary: ${getText(s.summary)}\n`;
+                        });
+                        textSummary += `\n`;
+                    }
+
+                    textSummary += `[SAVED BRIEFINGS TODAY]\n`;
+                    if (savedBriefings.length === 0) {
+                        textSummary += `No briefings saved today.\n`;
+                    } else {
+                        savedBriefings.forEach((b, index) => {
+                            textSummary += ` - [${index + 1}] ${b.title} (${b.source})\n`;
+                        });
+                    }
+                    textSummary += `\n`;
+
+                    textSummary += `[SAVED VOCABULARY TODAY]\n`;
+                    if (savedVocab.length === 0) {
+                        textSummary += `No vocabulary saved today.\n`;
+                    } else {
+                        savedVocab.forEach((v, index) => {
+                            textSummary += ` - [${index + 1}] ${v.word} (${v.korean})\n   Example: "${v.example}"\n`;
+                        });
+                    }
+
+                    copyToClipboard(textSummary);
+                };
+            }
+
+            // --- Local Storage & Study Interaction Handlers ---
+            function loadSavedVocabView() {
+                const savedVocabContent = document.getElementById('saved-vocab-content');
+                const saved = getSavedWords();
+                savedVocabContent.innerHTML = '';
+                
+                if (saved.length === 0) {
+                    savedVocabContent.innerHTML = `
+                        <div style="text-align: center; padding: 48px 16px; color: var(--text-muted);">
+                            <div style="font-size: 3rem; margin-bottom: 12px;">📚</div>
+                            <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-main); margin-bottom: 6px;">Your Vocabulary is Empty</div>
+                            <div style="font-size: 0.9rem; max-width: 280px; margin: 0 auto; line-height: 1.4; color: var(--text-muted);">
+                                When reading briefings, tap on highlighted words or the "Vocabulary" card on Home to save new key terms here.
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                saved.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'vocab-card';
+                    card.innerHTML = `
+                        <div class="vocab-word-title">${item.word}</div>
+                        <div class="vocab-korean">${item.korean}</div>
+                        <div class="vocab-english">${item.english}</div>
+                        <div class="vocab-example">"${item.example}"</div>
+                        <button class="action-btn delete-btn">Delete Word</button>
+                    `;
+                    
+                    card.querySelector('.delete-btn').addEventListener('click', () => {
+                        deleteWord(item.word);
+                    });
+                    
+                    savedVocabContent.appendChild(card);
+                });
+            }
+
+            function loadSavedBriefingsView() {
+                const container = document.getElementById('saved-briefings-content');
+                const saved = getSavedBriefings();
+                container.innerHTML = '';
+                
+                if (saved.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 48px 16px; color: var(--text-muted);">
+                            <div style="font-size: 3rem; margin-bottom: 12px;">💾</div>
+                            <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-main); margin-bottom: 6px;">No Saved Briefings</div>
+                            <div style="font-size: 0.9rem; max-width: 280px; margin: 0 auto; line-height: 1.4; color: var(--text-muted);">
+                                Save important analytical updates by tapping the "Save Briefing" button on any story's detail page.
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                saved.forEach(story => {
+                    const card = document.createElement('div');
+                    card.className = 'story-card';
+                    card.innerHTML = `
+                        <span class="story-source">${story.source} • Category: ${categoryNames[story.category] || story.category}</span>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">Saved: ${story.savedDate}</div>
+                        <h3 class="story-card-title">${story.title}</h3>
+                        <p class="story-card-summary">${highlightVocabulary(getText(story.summary))}</p>
+                        <div class="saved-action-container">
+                            <button class="action-btn save-btn open-saved-btn">Open</button>
+                            <button class="action-btn delete-btn delete-saved-btn">Delete</button>
+                        </div>
+                    `;
+                    
+                    card.querySelector('.open-saved-btn').addEventListener('click', () => {
+                        loadStoryDetailView(story);
+                    });
+                    
+                    card.querySelector('.delete-saved-btn').addEventListener('click', () => {
+                        deleteSavedBriefing(story.title, story.source);
+                    });
+                    
+                    container.appendChild(card);
+                });
+
+                bindVocabHighlights();
+            }
+
+            function loadVocabBriefingView() {
+                briefingTitle.textContent = categoryNames['vocabulary'];
+                briefingContent.innerHTML = '';
+                
+                vocabData.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'vocab-card';
+                    card.innerHTML = `
+                        <div class="vocab-word-title">${item.word}</div>
+                        <div class="vocab-korean">${item.korean}</div>
+                        <div class="vocab-english">${item.english}</div>
+                        <div class="vocab-example">"${item.example}"</div>
+                        <button class="action-btn save-btn">Save Word</button>
+                    `;
+                    
+                    card.querySelector('.save-btn').addEventListener('click', () => {
+                        saveWord(item);
+                    });
+                    
+                    briefingContent.appendChild(card);
+                });
+
+                hideAllViews();
+                briefingView.style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+
+            // --- Speaking Practice Interface Loader ---
+            function loadPractice(story) {
+                const speakerNotes = generateSpeakerNotes(story);
+                const practiceContent = document.getElementById('practice-content');
+                
+                practiceContent.innerHTML = `
+                    <div class="section-card" style="border-left: 4px solid var(--accent-color);">
+                        <h2 style="font-size: 1rem; color: var(--accent-color); text-transform: uppercase; margin-bottom: 6px;">Key Point Focus</h2>
+                        <p style="font-size: 1rem; color: var(--text-main); line-height: 1.5; font-weight: 600;">
+                            ${highlightVocabulary(speakerNotes.takeaway)}
+                        </p>
+                    </div>
+
+                    <div class="section-card">
+                        <h2 style="margin-bottom: 16px;">🎙️ Speaking Prompts</h2>
+                        
+                        <div style="margin-bottom: 16px;">
+                            <p style="font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; color: var(--text-main);">1. What is this news about?</p>
+                            <details style="border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; background-color: var(--bg-color);">
+                                <summary style="font-weight: 600; font-size: 0.85rem; color: var(--accent-color); cursor: pointer; outline: none; display: list-item;">Reveal Suggested Answer</summary>
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.4;">${highlightVocabulary(getText(story.summary))}</p>
+                            </details>
+                        </div>
+
+                        <div style="margin-bottom: 16px;">
+                            <p style="font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; color: var(--text-main);">2. Why is this important?</p>
+                            <details style="border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; background-color: var(--bg-color);">
+                                <summary style="font-weight: 600; font-size: 0.85rem; color: var(--accent-color); cursor: pointer; outline: none; display: list-item;">Reveal Suggested Answer</summary>
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.4;">${highlightVocabulary(getText(story.whyItMatters))}</p>
+                            </details>
+                        </div>
+
+                        <div>
+                            <p style="font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; color: var(--text-main);">3. What should people watch next?</p>
+                            <details style="border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; background-color: var(--bg-color);">
+                                <summary style="font-weight: 600; font-size: 0.85rem; color: var(--accent-color); cursor: pointer; outline: none; display: list-item;">Reveal Suggested Answer</summary>
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; line-height: 1.4;">${highlightVocabulary(getText(story.nextSteps))}</p>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <h2 style="margin-bottom: 12px;">✅ Speaking Self-Check</h2>
+                        <p class="card-description" style="margin-bottom: 12px; font-size: 0.85rem;">Try answering each prompt out loud, then check the boxes below when completed:</p>
+                        
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background-color: var(--bg-color); border-radius: 8px; margin-bottom: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent;">
+                            <input type="checkbox" class="practice-checkbox" style="width: 18px; height: 18px; accent-color: var(--accent-color);">
+                            <span style="font-size: 0.9rem; font-weight: 500;">I explained the main point.</span>
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background-color: var(--bg-color); border-radius: 8px; margin-bottom: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent;">
+                            <input type="checkbox" class="practice-checkbox" style="width: 18px; height: 18px; accent-color: var(--accent-color);">
+                            <span style="font-size: 0.9rem; font-weight: 500;">I explained why it matters.</span>
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background-color: var(--bg-color); border-radius: 8px; margin-bottom: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent;">
+                            <input type="checkbox" class="practice-checkbox" style="width: 18px; height: 18px; accent-color: var(--accent-color);">
+                            <span style="font-size: 0.9rem; font-weight: 500;">I used at least one key vocabulary word.</span>
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background-color: var(--bg-color); border-radius: 8px; margin-bottom: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent;">
+                            <input type="checkbox" class="practice-checkbox" style="width: 18px; height: 18px; accent-color: var(--accent-color);">
+                            <span style="font-size: 0.9rem; font-weight: 500;">I spoke for at least 30 seconds.</span>
+                        </label>
+
+                        <button class="open-btn" id="finish-practice-btn" style="background-color: var(--accent-color); color: white;">Finish Practice</button>
+                    </div>
+                `;
+
+                hideAllViews();
+                practiceView.style.display = 'block';
+                window.scrollTo(0, 0);
+
+                // Set up vocabulary dynamic highlight bindings inside accordion text blocks
+                bindVocabHighlights();
+
+                // Finish speaking practice session and store achievements
+                document.getElementById('finish-practice-btn').addEventListener('click', () => {
+                    const checkboxes = practiceContent.querySelectorAll('.practice-checkbox');
+                    const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+
+                    savePracticeResult(story.title, checkedCount, checkboxes.length);
+
+                    if (activeStory) {
+                        loadStoryDetailView(activeStory);
+                    } else {
+                        hideAllViews();
+                        storyDetailView.style.display = 'block';
+                        window.scrollTo(0, 0);
+                    }
+
+                    showToast(`Practice complete: Met ${checkedCount}/${checkboxes.length} targets!`);
+                });
+            }
+
+            // --- Speaking Notes Generator ---
+            function generateSpeakerNotes(story) {
+                const title = story.title;
+                const source = story.source;
+                const summary = getText(story.summary) || "";
+                const category = story.category || "general";
+
+                const contextMap = {
+                    ai: {
+                        takeaway: "We are seeing a rapid shift in how advanced technology is deployed and managed, making systems faster, smarter, and highly regulated.",
+                        whyCare: "Artificial intelligence is moving from a fun online tool to an essential, everyday utility that runs directly on our devices and shapes safety laws.",
+                        fact: "Quantum computing systems process multiple pathways simultaneously, solving complex calculations in seconds that normal computers would take decades to finish.",
+                        question: "Is this technology going to replace human programmers and creators anytime soon?",
+                        answer: "Not immediately. Rather than replacing humans, it is automating repetitive work, allowing us to focus on creative strategy and high-level decision making.",
+                        spokenSummary: "Hi everyone! Today, let's look at the rapid rise of AI and quantum computing. A major trend is that these complex systems are now being integrated directly into our daily software and regulated strictly for safety. While there is worry about cybersecurity, the main takeaway is that technology is becoming an assistant rather than a replacement. It's a great time to learn these tools so we can stay ahead!"
+                    },
+                    economy: {
+                        takeaway: "Global markets and central banks are reaching a crucial turning point, signaling stable price corrections and cheaper borrowing rates ahead.",
+                        whyCare: "Interest rates affect everything from mortgages and credit card debt to whether businesses can afford to hire new workers.",
+                        fact: "When shipping bottlenecks clear out, ports run faster and shipping container prices return to pre-pandemic baselines almost overnight.",
+                        question: "Does a stronger job market mean we might see inflation pick up again?",
+                        answer: "It is possible, but current indicators show that as supply chains normalize and raw material costs ease, we can maintain employment without triggering sudden inflation.",
+                        spokenSummary: "Hey folks. Here is what's happening with the economy: central banks are finally getting ready to lower interest rates because inflation is calming down. This means borrowing money will get cheaper for housing and business loans. While the labor market remains unexpectedly strong, we are moving toward a much more stable and affordable economic environment. It is a perfect time to plan ahead!"
+                    },
+                    finance: {
+                        takeaway: "Tech stocks and semiconductor markets are driving major indexes to record highs, reflecting massive institutional investment.",
+                        whyCare: "When major market indexes reach record levels, it boosts retirement portfolios and increases overall consumer confidence.",
+                        fact: "Semiconductor stocks often act as a leading indicator for the broader technology market, signaling corporate hardware spend cycles.",
+                        question: "Is the current tech stock rally sustainable, or are we in a bubble?",
+                        answer: "While valuations are high, these gains are backed by actual corporate earnings and massive global infrastructure investments rather than pure speculation.",
+                        spokenSummary: "Hey everyone, quick update on the financial markets. We're seeing major indexes hit record highs, led by a massive rally in technology and chipmaker stocks. This boost is great for retirement accounts and signals strong corporate confidence. Some analysts suggest caution, but the numbers show real earnings backing this growth. Let's keep an eye on upcoming quarterly reports!"
+                    },
+                    energy: {
+                        takeaway: "Renewable energy is no longer just an environmental goal; it is officially becoming the most cost-effective power option on the planet.",
+                        whyCare: "As renewable power achieves grid parity, utility companies naturally shift away from coal to save money, lowering our carbon footprint organically.",
+                        fact: "Solar panel manufacturing costs have plummeted by over 80 percent in the last decade, making sun power cheaper than coal in multiple nations.",
+                        question: "What happens when the sun doesn't shine or the wind doesn't blow?",
+                        answer: "That is the big focus right now. The industry is rapidly pivoting capital toward grid-scale battery storage solutions to keep clean power flowing 24/7.",
+                        spokenSummary: "Hi guys. Here's a milestone in energy: solar power is now officially cheaper than burning coal in multiple countries. This means utility providers are choosing green energy simply because it makes financial sense. The main challenge left is grid energy storage, which is why massive investments are flowing into advanced battery facilities right now."
+                    },
+                    defense: {
+                        takeaway: "Modern security and global pacts are shifting focus heavily from physical boundaries to securing digital infrastructure.",
+                        whyCare: "Cyber warfare targets everyday systems like banks, power grids, and medical databases, meaning internet security directly protects civilian life.",
+                        fact: "NATO has acknowledged cyberspace as a primary military domain, treating a massive network attack with the same seriousness as a physical invasion.",
+                        question: "How can average citizens protect themselves from state-sponsored cyber campaigns?",
+                        answer: "By practicing strong digital hygiene, including multi-factor authentication, avoiding suspicious links, and keeping software updated on all personal devices.",
+                        spokenSummary: "Hello everyone. Today's defense focus is on cybersecurity. NATO and global alliances are establishing advanced digital command centers because modern threats target networks and utility grids rather than physical borders. This means protecting our critical computer infrastructure is now the highest priority for international security."
+                    }
+                };
+
+                const ctx = contextMap[category] || {
+                    takeaway: `A significant update is reshaping the ${category || "global"} industry, requiring analysts and watchers to recalibrate their immediate expectations.`,
+                    whyCare: "These structural shifts can have a cascading effect on adjacent sectors, influencing consumer choices and regulatory decisions.",
+                    fact: "Many modern corporate standard operating procedures are designed to react to breaking news within a 24-hour cycle to mitigate unexpected risks.",
+                    question: "How quickly will we see the actual impact of this news in our daily routines?",
+                    answer: "While the news cycle is rapid, actual policy, production, and consumer behavioral shifts usually take several months to implement.",
+                    spokenSummary: `Hello. Let's talk about the latest update on ${title}. The key takeaway is that this news from ${source} marks a major development. While the immediate effects are still unfolding, it signals a broader shift that will impact how we approach this sector. Keep a close eye on this, and we'll discuss updates as they emerge!`
+                };
+
+                return ctx;
+            }
+
+            // --- Dynamic Navigation & Button Triggers ---
+            document.querySelectorAll('.open-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (btn.id === 'featured-open-btn' || btn.id === 'focus-open-btn' || btn.id === 'import-rss-btn') return; 
+
+                    const category = btn.getAttribute('data-category');
+                    if (category === 'vocabulary') {
+                        loadVocabBriefingView();
+                    } else if (category && newsData[category]) {
+                        loadBriefingView(category);
+                    } else {
+                        showToast("Briefing data for this section is not available yet.");
+                    }
+                });
+            });
+
+            backBtn.addEventListener('click', () => {
+                hideAllViews();
+                homeView.style.display = 'block';
+                updateActiveNav(navHome);
+                window.scrollTo(0, 0); 
+            });
+
+            // Story Detail View elements
+            const storyDetailView = document.getElementById('story-detail-view');
+            const storyDetailContent = document.getElementById('story-detail-content');
+            const storyBackBtn = document.getElementById('story-back-btn');
+
+            storyBackBtn.addEventListener('click', () => {
+                hideAllViews();
+                briefingView.style.display = 'block';
+                window.scrollTo(0, 0);
+            });
+
+            document.getElementById('quiz-back-btn').addEventListener('click', () => {
+                if (activeStory) {
+                    loadStoryDetailView(activeStory);
+                } else {
+                    hideAllViews();
+                    storyDetailView.style.display = 'block';
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            document.getElementById('practice-back-btn').addEventListener('click', () => {
+                if (activeStory) {
+                    loadStoryDetailView(activeStory);
+                } else {
+                    hideAllViews();
+                    storyDetailView.style.display = 'block';
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            // Populate and show the Story Detail View
+            function loadStoryDetailView(story) {
+                activeStory = story;
+                markBriefingAsRead(story);
+
+                // Get Speaker Notes & Speaking Vocab list
+                const speakerNotes = generateSpeakerNotes(story);
+                const currentCategoryVocabs = categoryVocabulary[story.category] || fallbackVocab;
+
+                // Construct Vocabulary Speaking list cards
+                let vocabListHTML = '';
+                currentCategoryVocabs.forEach(item => {
+                    vocabListHTML += `
+                        <div style="border-bottom: 1px dashed var(--border-color); padding-bottom: 12px; margin-bottom: 12px;">
+                            <div style="font-weight: 700; font-size: 1.1rem; color: var(--accent-color); margin-bottom: 2px; display: flex; align-items: center; gap: 6px;">
+                                <span>📌 ${item.word}</span>
+                            </div>
+                            <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; color: var(--text-main);">${item.korean}</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.4;"><strong>Definition:</strong> ${item.english}</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-style: italic; line-height: 1.4;"><strong>Example:</strong> "${item.example}"</div>
+                            <div style="background-color: #ffffff; border: 1px solid #fef3c7; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; color: #b45309; line-height: 1.45;">
+                                <strong>🗣️ Speak like an analyst:</strong> "${item.speakingPhrase}"
+                            </div>
+                        </div>
+                    `;
+                });
+
+                storyDetailContent.innerHTML = `
+                    <span class="detail-source">${story.source}</span>
+                    <h2 class="detail-title">${story.title}</h2>
+                    
+                    <div style="margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button id="export-briefing-btn" class="audio-btn" style="display: inline-flex;">📋 Export Briefing</button>
+                        <button id="save-briefing-btn" class="audio-btn" style="display: inline-flex;">💾 Save Briefing</button>
+                        <button id="quiz-briefing-btn" class="audio-btn" style="display: inline-flex;">📝 Start Quiz</button>
+                        <button id="practice-briefing-btn" class="audio-btn" style="display: inline-flex;">🎙️ Practice Mode</button>
+                    </div>
+
+                    <!-- Dynamic Confidence Score Section Card -->
+                    <div class="detail-section" style="border-left: 4px solid var(--accent-color); background-color: #f8faff; margin-bottom: 16px;">
+                        <div class="detail-heading" style="color: var(--accent-color); font-weight: 700; margin-bottom: 8px;">📈 Briefing Confidence Score</div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                            <span style="font-size: 1.5rem; font-weight: 800; color: var(--accent-color);" id="confidence-percentage">0%</span>
+                            <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: #e8f0fe; color: var(--accent-color); border-radius: 12px;" id="confidence-message">Read the briefing first.</span>
+                        </div>
+                        <div style="width: 100%; background-color: #e4e4e7; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 16px;">
+                            <div style="background-color: var(--accent-color); height: 100%; width: 0%; transition: width 0.3s ease;" id="confidence-bar"></div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-muted);">
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <span>📖 Opened & Read Briefing (+20)</span>
+                                <span id="check-read">❌</span>
+                            </div>
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <span>📚 Saved Key Vocabulary (+20)</span>
+                                <span id="check-vocab">❌</span>
+                            </div>
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <span>📝 Completed Comprehension Quiz (+20)</span>
+                                <span id="check-quiz">❌</span>
+                            </div>
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <span>🎙️ Completed Practice Mode (+20)</span>
+                                <span id="check-practice">❌</span>
+                            </div>
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <span>🗣️ Copied Speaker Notes (+20)</span>
+                                <span id="check-speaker">❌</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-heading">📖 What Happened</div>
+                        <div class="detail-text">${highlightVocabulary(getText(story.summary))}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-heading">🔍 Background</div>
+                        <div class="detail-text">${highlightVocabulary(getText(story.background))}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-heading">💡 Why It Matters</div>
+                        <div class="detail-text">${highlightVocabulary(getText(story.whyItMatters))}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-heading">❓ What People May Ask</div>
+                        <div class="detail-text">${highlightVocabulary(getText(story.faq))}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-heading">🌍 Market & Global Impact</div>
+                        <div class="detail-text">${highlightVocabulary(getText(story.impact))}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-heading">👀 What to Watch Next</div>
+                        <div class="detail-text">${highlightVocabulary(getText(story.nextSteps))}</div>
+                    </div>
+                    
+                    <div class="detail-section script-box">
+                        <div class="detail-heading">🎙️ One-Minute Briefing Script</div>
+                        <div class="audio-controls">
+                            <button class="audio-btn" id="tts-play-btn">▶️ Listen Briefing</button>
+                            <button class="audio-btn" id="tts-pause-btn" style="display:none;">⏸️ Pause</button>
+                            <button class="audio-btn" id="tts-stop-btn" style="display:none;">⏹️ Stop</button>
+                        </div>
+                        <div class="detail-text"><em>"${highlightVocabulary(getText(story.briefingScript))}"</em></div>
+                    </div>
+
+                    <div class="detail-section" style="border-left: 4px solid #10b981; background-color: #ecfdf5;">
+                        <div class="detail-heading" style="color: #047857;">📢 Explain It Like a Speaker</div>
+                        <div style="margin-bottom: 12px;">
+                            <button id="copy-speaker-btn" class="audio-btn" style="display: inline-flex; border-color: #10b981; color: #047857;">🗣️ Copy Speaker Notes</button>
+                        </div>
+                        <div class="detail-text" style="color: var(--text-main);">
+                            <div style="margin-bottom: 8px;"><strong>🎯 Main Takeaway:</strong> ${highlightVocabulary(speakerNotes.takeaway)}</div>
+                            <div style="margin-bottom: 8px;"><strong>🤔 Why People Care:</strong> ${highlightVocabulary(speakerNotes.whyCare)}</div>
+                            <div style="margin-bottom: 8px;"><strong>💡 One Interesting Fact:</strong> ${highlightVocabulary(speakerNotes.fact)}</div>
+                            <div style="margin-bottom: 8px;"><strong>❓ Possible Question from Listeners:</strong> <em>"${highlightVocabulary(speakerNotes.question)}"</em></div>
+                            <div style="margin-bottom: 12px;"><strong>💬 Suggested Answer:</strong> ${highlightVocabulary(speakerNotes.answer)}</div>
+                            <div style="background-color: var(--bg-color); padding: 12px; border-radius: 8px; border: 1px solid #d1fae5;">
+                                <span style="font-size: 0.8rem; font-weight: 700; color: #047857; text-transform: uppercase; display: block; margin-bottom: 4px;">🎙️ 30-Second Spoken Summary</span>
+                                <em style="font-style: normal; color: var(--text-muted); line-height: 1.5;">"${highlightVocabulary(speakerNotes.spokenSummary)}"</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section" style="border-left: 4px solid #f59e0b; background-color: #fffbeb;">
+                        <div class="detail-heading" style="color: #b45309; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+                            <span>📚 Key Vocabulary for Speaking</span>
+                            <button id="save-all-vocab-btn" class="audio-btn" style="display: inline-flex; border-color: #f59e0b; color: #b45309; font-size: 0.8rem; padding: 6px 12px; margin-left: auto;">💾 Save All Vocabulary</button>
+                        </div>
+                        <div class="detail-text" style="color: var(--text-main); display: flex; flex-direction: column; gap: 8px;">
+                            ${vocabListHTML}
+                        </div>
+                    </div>
+                `;
+                
+                // Add TTS Event Listeners
+                const playBtn = document.getElementById('tts-play-btn');
+                const pauseBtn = document.getElementById('tts-pause-btn');
+                const stopBtn = document.getElementById('tts-stop-btn');
+                const scriptText = getText(story.briefingScript);
+
+                playBtn.addEventListener('click', () => {
+                    if (synth.paused) {
+                        synth.resume();
+                        playBtn.style.display = 'none';
+                        pauseBtn.style.display = 'inline-flex';
+                    } else {
+                        stopSpeech(); 
+                        currentUtterance = new SpeechSynthesisUtterance(scriptText);
+                        currentUtterance.lang = 'en-US';
+                        
+                        currentUtterance.onend = () => {
+                            playBtn.style.display = 'inline-flex';
+                            playBtn.textContent = '▶️ Listen Briefing';
+                            pauseBtn.style.display = 'none';
+                            stopBtn.style.display = 'none';
+                        };
+
+                        synth.speak(currentUtterance);
+                        playBtn.style.display = 'none';
+                        pauseBtn.style.display = 'inline-flex';
+                        stopBtn.style.display = 'inline-flex';
+                    }
+                });
+
+                pauseBtn.addEventListener('click', () => {
+                    if (synth.speaking && !synth.paused) {
+                        synth.pause();
+                        pauseBtn.style.display = 'none';
+                        playBtn.style.display = 'inline-flex';
+                        playBtn.textContent = '▶️ Resume';
+                    }
+                });
+
+                stopBtn.addEventListener('click', () => {
+                    stopSpeech();
+                    playBtn.style.display = 'inline-flex';
+                    playBtn.textContent = '▶️ Listen Briefing';
+                    pauseBtn.style.display = 'none';
+                    stopBtn.style.display = 'none';
+                });
+
+                // Add Export Event Listener
+                const exportBtn = document.getElementById('export-briefing-btn');
+                exportBtn.addEventListener('click', () => {
+                    let exportText = `Title: ${story.title}\nSource: ${story.source}\nCategory: ${categoryNames[story.category] || story.category}\n`;
+                    
+                    if (story.pubDate && story.pubDate !== "Unknown Date") {
+                        exportText += `Published: ${story.pubDate}\n`;
+                    }
+                    
+                    exportText += `\n📖 What Happened:\n${getText(story.summary)}\n`;
+                    exportText += `\n🔍 Background:\n${getText(story.background)}\n`;
+                    exportText += `\n💡 Why It Matters:\n${getText(story.whyItMatters)}\n`;
+                    exportText += `\n❓ What People May Ask:\n${getText(story.faq)}\n`;
+                    exportText += `\n🌍 Market & Global Impact:\n${getText(story.impact)}\n`;
+                    exportText += `\n👀 What to Watch Next:\n${getText(story.nextSteps)}\n`;
+                    exportText += `\n🎙️ One-Minute Briefing Script:\n${getText(story.briefingScript)}`;
+
+                    copyToClipboard(exportText);
+                });
+
+                // Add Save Briefing Event Listener
+                const saveBriefingBtn = document.getElementById('save-briefing-btn');
+                saveBriefingBtn.addEventListener('click', () => {
+                    saveBriefing(story);
+                });
+
+                // Add Start Quiz Event Listener
+                const quizBriefingBtn = document.getElementById('quiz-briefing-btn');
+                quizBriefingBtn.addEventListener('click', () => {
+                    loadQuiz(story);
+                });
+
+                // Add Start Practice Event Listener
+                const practiceBriefingBtn = document.getElementById('practice-briefing-btn');
+                practiceBriefingBtn.addEventListener('click', () => {
+                    loadPractice(story);
+                });
+
+                // Add Copy Speaker Notes Event Listener
+                const copySpeakerBtn = document.getElementById('copy-speaker-btn');
+                copySpeakerBtn.addEventListener('click', () => {
+                    const speakerText = `=== SPEAKER NOTES: ${story.title} ===\n\n🎯 Main Takeaway:\n${speakerNotes.takeaway}\n\n🤔 Why People Care:\n${speakerNotes.whyCare}\n\n💡 One Interesting Fact:\n${speakerNotes.fact}\n\n❓ Possible Question from Listeners:\n"${speakerNotes.question}"\n\n💬 Suggested Answer:\n${speakerNotes.answer}\n\n🎙️ 30-Second Spoken Summary:\n"${speakerNotes.spokenSummary}"`;
+                    
+                    // Track copied speaker notes state
+                    const key = story.title + "|" + story.source;
+                    let copiedList = JSON.parse(localStorage.getItem('copiedSpeakerNotes') || '[]');
+                    if (!copiedList.includes(key)) {
+                        copiedList.push(key);
+                        localStorage.setItem('copiedSpeakerNotes', JSON.stringify(copiedList));
+                    }
+
+                    copyToClipboard(speakerText, "Speaker notes copied to clipboard.");
+                    updateConfidenceScoreUI(story);
+                });
+
+                // Add Save All Vocabulary Event Listener
+                const saveAllVocabBtn = document.getElementById('save-all-vocab-btn');
+                saveAllVocabBtn.addEventListener('click', () => {
+                    saveAllVocabulary(currentCategoryVocabs);
+                });
+
+                hideAllViews();
+                storyDetailView.style.display = 'block';
+                window.scrollTo(0, 0);
+
+                // Initialize dynamic confidence score UI
+                updateConfidenceScoreUI(story);
+
+                bindVocabHighlights();
+            }
+
+            // Populate and show the Briefing View
+            function loadBriefingView(category) {
+                briefingTitle.textContent = categoryNames[category];
+                briefingContent.innerHTML = '';
+                
+                newsData[category].forEach(story => {
+                    const card = document.createElement('div');
+                    card.className = 'story-card';
+                    
+                    let importedLabels = '';
+                    if (story.isImported) {
+                        importedLabels = `
+                            <div style="margin-top: 8px; margin-bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                                <span style="font-size: 0.7rem; background: var(--bg-color); color: var(--text-muted); padding: 4px 8px; border-radius: 4px; font-weight: 600;">Imported from RSS</span>
+                                <span style="font-size: 0.7rem; background: var(--bg-color); color: var(--text-muted); padding: 4px 8px; border-radius: 4px; font-weight: 600;">Category: ${categoryNames[story.category]}</span>
+                            </div>
+                        `;
+                    }
+
+                    const isRead = isStoryRead(story);
+                    const readBadge = isRead ? `<span style="font-size: 0.7rem; background-color: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: bold;">✓ Read</span>` : '';
+
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span class="story-source" style="margin-bottom: 0;">${story.source}</span>
+                            ${readBadge}
+                        </div>
+                        <h3 class="story-card-title">${story.title}</h3>
+                        <p class="story-card-summary">${highlightVocabulary(getText(story.summary))}</p>
+                        ${importedLabels}
+                        <button class="read-story-btn">Read Story</button>
+                    `;
+                    
+                    card.querySelector('.read-story-btn').addEventListener('click', () => {
+                        loadStoryDetailView(story);
+                    });
+                    
+                    briefingContent.appendChild(card);
+                });
+
+                hideAllViews();
+                briefingView.style.display = 'block';
+                window.scrollTo(0, 0);
+
+                bindVocabHighlights();
+            }
+
+            // --- Vocabulary Export Feature ---
+            document.getElementById('export-vocab-btn').addEventListener('click', () => {
+                const saved = getSavedWords();
+                if (saved.length === 0) {
+                    showToast("No vocabulary words saved to export.");
+                    return;
+                }
+
+                try {
+                    const dataStr = JSON.stringify(saved, null, 2);
+                    const blob = new Blob([dataStr], { type: "application/json" });
+                    const url = URL.createObjectURL(blob);
+                    
+                    const tempAnchor = document.createElement('a');
+                    tempAnchor.href = url;
+                    tempAnchor.download = "global_briefing_vocabulary.json";
+                    document.body.appendChild(tempAnchor);
+                    tempAnchor.click();
+                    
+                    document.body.removeChild(tempAnchor);
+                    URL.revokeObjectURL(url);
+                    
+                    showToast("Vocabulary list exported.");
+                } catch (err) {
+                    showToast("Failed to export vocabulary.");
+                }
+            });
+
+            // --- Vocabulary Import Feature ---
+            const importBtnTrigger = document.getElementById('import-vocab-btn-trigger');
+            const fileInput = document.getElementById('vocab-import-file');
+
+            importBtnTrigger.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        const parsedData = JSON.parse(event.target.result);
+                        
+                        if (!Array.isArray(parsedData)) {
+                            showToast("Invalid format: JSON must be an array.");
+                            fileInput.value = ""; 
+                            return;
+                        }
+
+                        let saved = getSavedWords();
+                        let importedCount = 0;
+                        let duplicateCount = 0;
+
+                        parsedData.forEach(item => {
+                            if (item && item.word) {
+                                const isDuplicate = saved.some(w => w.word.toLowerCase() === item.word.toLowerCase());
+                                if (isDuplicate) {
+                                    duplicateCount++;
+                                } else {
+                                    saved.push({
+                                        word: item.word,
+                                        korean: item.korean || "",
+                                        english: item.english || "",
+                                        example: item.example || "",
+                                        savedDate: item.savedDate || new Date().toLocaleDateString('en-US')
+                                    });
+                                    importedCount++;
+                                }
+                            }
+                        });
+
+                        localStorage.setItem('savedVocab', JSON.stringify(saved));
+                        loadSavedVocabView();
+                        showToast(`Imported: ${importedCount} | Skipped: ${duplicateCount}`);
+                    } catch (err) {
+                        showToast("Failed to parse JSON file.");
+                    }
+                    fileInput.value = ""; 
+                };
+
+                reader.readAsText(file);
+            });
+        });
+    </script>
+</body>
+</html>
